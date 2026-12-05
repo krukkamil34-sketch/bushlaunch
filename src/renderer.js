@@ -131,8 +131,13 @@ async function loadVersions() {
 }
 
 /* ---------- nawigacja ---------- */
+function moveInd() {
+  const a = $('.nav-item.active');
+  if (a) $('#navInd').style.transform = `translateY(${a.offsetTop}px)`;
+}
 async function go(page) {
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
+  moveInd();
   $$('.page').forEach((p) => p.classList.toggle('active', p.id === `page-${page}`));
   if (page === 'mods') {
     const f = await bush.mods();
@@ -188,8 +193,8 @@ async function init() {
   $('#wClose').onclick = () => bush.win.close();
   $$('.nav-item').forEach((b) => (b.onclick = () => go(b.dataset.page)));
 
-  $('#verChip').onclick = (e) => { e.stopPropagation(); const m = $('#verMenu'); if (m.hidden) buildMenu(); m.hidden = !m.hidden; };
-  document.addEventListener('click', () => ($('#verMenu').hidden = true));
+  $('#verChip').onclick = (e) => { e.stopPropagation(); const m = $('#verMenu'); if (m.hidden) buildMenu(); m.hidden = !m.hidden; $('#verChip .chev').style.transform = m.hidden ? '' : 'rotate(180deg)'; };
+  document.addEventListener('click', () => { $('#verMenu').hidden = true; $('#verChip .chev').style.transform = ''; });
   $('#ramChip').onclick = () => { const i = RAMS.indexOf(S.ram); const n = RAMS[(i + 1) % RAMS.length]; S.ram = n; save({ ram: n }); renderDock(); };
   $('#playBtn').onclick = play;
 
@@ -219,6 +224,7 @@ async function init() {
   bush.on('launch:log', (l) => console.log(l));
   window.addEventListener('online', renderNet); window.addEventListener('offline', renderNet);
 
+  moveInd(); window.addEventListener('resize', moveInd);
   renderAccount(); renderDock(); renderHero(); renderFriends(); renderNet(); renderSettings();
   news = await bush.news(); renderMini(); renderNews();
   loadVersions();

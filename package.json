@@ -13,7 +13,7 @@
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
     "@fontsource/jetbrains-mono": "^5.1.0",
-    "@fontsource/syne": "^5.1.0",
+    "@fontsource/outfit": "^5.1.0",
     "extract-zip": "^2.0.1",
     "minecraft-launcher-core": "^3.18.2",
     "msmc": "^5.0.5"

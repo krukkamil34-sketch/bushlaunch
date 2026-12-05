@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, dialog, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pipeline } = require('stream/promises');
@@ -41,15 +41,23 @@ let running = false;
 const send = (ch, p) => { if (win && !win.isDestroyed()) win.webContents.send(ch, p); };
 
 function createWindow() {
+  const wa = screen.getPrimaryDisplay().workAreaSize;
+  const b = settings.bounds || {};
+  const width = Math.max(1100, Math.min(b.width || 1360, wa.width - 40));
+  const height = Math.max(700, Math.min(b.height || 820, wa.height - 40));
   win = new BrowserWindow({
-    width: 1083, height: 675, useContentSize: true,
-    minWidth: 980, minHeight: 640,
+    width, height, useContentSize: true,
+    minWidth: 1100, minHeight: 700,
+    center: true,
     frame: false, backgroundColor: '#090c11', title: 'BushLauncher',
     icon: path.join(__dirname, 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true, nodeIntegration: false
     }
+  });
+  win.on('close', () => {
+    if (!win.isMaximized() && !win.isMinimized()) { const [w, h] = win.getContentSize(); settings.bounds = { width: w, height: h }; save(); }
   });
   win.setMenuBarVisibility(false);
   win.loadFile(path.join(__dirname, 'src', 'index.html'));

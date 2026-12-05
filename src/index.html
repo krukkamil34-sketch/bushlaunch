@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="../node_modules/@fontsource/inter/400.css">
   <link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css">
   <link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css">
-  <link rel="stylesheet" href="../node_modules/@fontsource/syne/700.css">
-  <link rel="stylesheet" href="../node_modules/@fontsource/syne/800.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/outfit/700.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/outfit/800.css">
   <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/400.css">
   <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/500.css">
   <link rel="stylesheet" href="styles.css">
@@ -17,7 +17,7 @@
 <div class="app">
   <header class="titlebar">
     <div class="brand">
-      <svg class="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0b1d15" stroke="#19f28d" stroke-width="1.5"/><text x="11" y="17" text-anchor="middle" font-family="Syne" font-weight="800" font-size="15" fill="#19f28d">B</text><rect x="16" y="6" width="1.8" height="4" fill="#19f28d"/></svg>
+      <svg class="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0b1d15" stroke="#19f28d" stroke-width="1.5"/><text x="11" y="17" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="15" fill="#19f28d">B</text><rect x="16" y="6" width="1.8" height="4" fill="#19f28d"/></svg>
       <span class="brand-name">BUSH<b>LAUNCH</b></span>
       <span class="brand-ver" id="appVersion">v1.0.0</span>
     </div>
@@ -30,7 +30,7 @@
 
   <div class="body">
     <aside class="sidebar">
-      <nav class="nav">
+      <nav class="nav" id="nav"><span class="nav-ind" id="navInd"></span>
         <button class="nav-item active" data-page="play"><i data-icon="home"></i><span>Graj</span></button>
         <button class="nav-item" data-page="versions"><i data-icon="layers"></i><span>Wersje</span></button>
         <button class="nav-item" data-page="mods"><i data-icon="puzzle"></i><span>Mody</span></button>
