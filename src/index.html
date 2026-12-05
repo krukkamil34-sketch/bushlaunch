@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'">
+  <title>BushLauncher</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource/inter/400.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/syne/700.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/syne/800.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/400.css">
+  <link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/500.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0b1d15" stroke="#19f28d" stroke-width="1.5"/><text x="11" y="17" text-anchor="middle" font-family="Syne" font-weight="800" font-size="15" fill="#19f28d">B</text><rect x="16" y="6" width="1.8" height="4" fill="#19f28d"/></svg>
+      <span class="brand-name">BUSH<b>LAUNCH</b></span>
+      <span class="brand-ver" id="appVersion">v1.0.0</span>
+    </div>
+    <div class="winctl">
+      <button id="wMin" aria-label="Minimalizuj"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <button id="wMax" aria-label="Maksymalizuj"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <button id="wClose" class="close" aria-label="Zamknij"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar">
+      <nav class="nav">
+        <button class="nav-item active" data-page="play"><i data-icon="home"></i><span>Graj</span></button>
+        <button class="nav-item" data-page="versions"><i data-icon="layers"></i><span>Wersje</span></button>
+        <button class="nav-item" data-page="mods"><i data-icon="puzzle"></i><span>Mody</span></button>
+        <button class="nav-item" data-page="news"><i data-icon="news"></i><span>Aktualności</span></button>
+        <button class="nav-item" data-page="settings"><i data-icon="gear"></i><span>Ustawienia</span></button>
+      </nav>
+      <div class="recent">
+        <div class="side-label mono">OSTATNIO GRANE</div>
+        <div id="recentList"></div>
+      </div>
+      <button class="account" id="accountBtn">
+        <img id="accAvatar" class="avatar" alt="">
+        <div class="acc-text"><div class="acc-name" id="accName">Zaloguj się</div><div class="acc-sub" id="accSub"></div></div>
+      </button>
+    </aside>
+
+    <main class="main">
+      <!-- GRAJ -->
+      <section class="page active" id="page-play">
+        <div class="hero">
+          <div class="status-pill">
+            <span class="dot" id="netDot"></span><span class="mono" id="netText">online</span>
+            <span class="sep"></span>
+            <span class="avatars" id="friendAvatars"></span>
+            <span id="friendCount">3 znajomych</span>
+            <i data-icon="users" class="pill-ico"></i>
+          </div>
+          <div class="hero-content">
+            <span class="badge mono">JAVA EDITION</span>
+            <h1>Twój świat<br>czeka.</h1>
+            <p id="lastPlayed">Ostatnio grane: – · Survival</p>
+          </div>
+        </div>
+        <div class="mini-row">
+          <div class="mini"><div class="thumb t1"></div><div><div class="mini-tag mono" id="m1Tag"></div><div class="mini-title" id="m1Title"></div></div></div>
+          <div class="mini"><div class="thumb t2"></div><div><div class="mini-tag mono" id="m2Tag"></div><div class="mini-title" id="m2Title"></div></div></div>
+        </div>
+        <div class="dock">
+          <div class="dd-wrap">
+            <button class="chip" id="verChip"><span class="dot"></span><span id="verLabel">1.21.4</span><i data-icon="chev" class="chev"></i></button>
+            <div class="dropdown" id="verMenu" hidden></div>
+          </div>
+          <button class="chip" id="ramChip"><i data-icon="cpu" class="g"></i><span id="ramLabel">4 GB</span></button>
+          <div class="progress">
+            <div class="p-top mono"><span id="pLabel">GOTOWY DO STARTU</span><span id="pPct"></span></div>
+            <div class="bar"><div class="fill" id="pFill"></div></div>
+          </div>
+          <button class="play" id="playBtn"><i data-icon="play"></i><span id="playText">GRAJ</span></button>
+        </div>
+      </section>
+
+      <!-- WERSJE -->
+      <section class="page" id="page-versions">
+        <h2 class="ph">Wersje</h2>
+        <div class="toolbar">
+          <div class="tabs" id="vTabs">
+            <button class="tab active" data-t="release">Release</button>
+            <button class="tab" data-t="snapshot">Snapshot</button>
+            <button class="tab" data-t="old_beta">Beta</button>
+            <button class="tab" data-t="old_alpha">Alpha</button>
+          </div>
+          <input class="input" id="vSearch" placeholder="Szukaj wersji, np. 1.20" spellcheck="false">
+        </div>
+        <div class="panel list" id="vList"></div>
+      </section>
+
+      <!-- MODY -->
+      <section class="page" id="page-mods">
+        <h2 class="ph">Mody</h2>
+        <div class="toolbar"><p class="muted">Wrzuć pliki .jar do folderu mods. Wymagają wersji z modloaderem (Fabric/Forge).</p><button class="btn" id="openMods">Otwórz folder mods</button></div>
+        <div class="panel list" id="modList"></div>
+      </section>
+
+      <!-- AKTUALNOŚCI -->
+      <section class="page" id="page-news">
+        <h2 class="ph">Aktualności</h2>
+        <div class="newsgrid" id="newsGrid"></div>
+      </section>
+
+      <!-- USTAWIENIA -->
+      <section class="page" id="page-settings">
+        <h2 class="ph">Ustawienia</h2>
+        <div class="panel form">
+          <div class="row"><div><div class="r-t">Pamięć RAM</div><div class="muted">Ile pamięci przydzielić grze</div></div><div class="r-c"><input type="range" id="ramRange" min="1" max="16" step="1"><span class="mono ramv" id="ramVal">4 GB</span></div></div>
+          <div class="row"><div><div class="r-t">Minimalizuj po starcie gry</div><div class="muted">Launcher wróci po zamknięciu Minecrafta</div></div><label class="switch"><input type="checkbox" id="closeOnLaunch"><span></span></label></div>
+          <div class="row"><div><div class="r-t">Ścieżka Javy</div><div class="muted" id="javaVal">Automatyczna</div></div><div class="r-c"><button class="btn ghost" id="javaAuto">Auto</button><button class="btn" id="javaPick">Wybierz</button></div></div>
+          <div class="row"><div><div class="r-t">Folder gry</div><div class="muted" id="dirVal"></div></div><div class="r-c"><button class="btn ghost" id="dirOpen">Otwórz</button><button class="btn" id="dirPick">Zmień</button></div></div>
+          <div class="row"><div><div class="r-t">Konto</div><div class="muted" id="setAcc">Niezalogowano</div></div><div class="r-c"><button class="btn" id="setAccBtn">Zarządzaj</button></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <h3>Konto</h3>
+    <div id="mAccount" hidden><p class="muted" id="mAccText"></p><button class="btn full danger" id="mLogout">Wyloguj</button></div>
+    <div id="mLogin">
+      <button class="btn full primary" id="mMs"><span class="mslogo"><i></i><i></i><i></i><i></i></span>Zaloguj przez Microsoft</button>
+    </div>
+    <p class="err" id="mErr"></p>
+    <button class="btn ghost full" id="mClose">Zamknij</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="renderer.js"></script>
+</body>
+</html>

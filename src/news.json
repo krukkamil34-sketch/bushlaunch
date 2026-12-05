@@ -1,0 +1,6 @@
+[
+  { "tag": "AKTUALIZACJA", "title": "Szybszy start gry", "body": "Launcher sprawdza tylko brakujące pliki, dzięki czemu start jest znacznie szybszy.", "date": "2026-12-01" },
+  { "tag": "NOWOŚĆ", "title": "Zapamiętywanie sesji", "body": "Po zalogowaniu przez Microsoft launcher pamięta konto – nie musisz logować się przy każdym uruchomieniu.", "date": "2026-11-28" },
+  { "tag": "NOWOŚĆ", "title": "Wszystkie wersje Minecrafta", "body": "Release, snapshoty oraz stare wersje beta i alpha – wybierz dowolną w zakładce Wersje.", "date": "2026-11-20" },
+  { "tag": "INFO", "title": "Automatyczna Java", "body": "Launcher sam pobiera odpowiednią Javę dla wybranej wersji gry.", "date": "2026-11-15" }
+]

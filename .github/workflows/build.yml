@@ -1,7 +1,8 @@
-name: Build BushLaunch (Windows)
+name: Build BushLauncher
 
 on:
   push:
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -12,116 +13,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-
-      - name: Wersja z pom.xml
-        shell: pwsh
-        run: |
-          [xml]$pom = Get-Content pom.xml
-          $v = $pom.project.version
-          "APP_VERSION=$v" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
-
-      # Adres aktualizacji wbudowany w jar (z nazwy tego repozytorium) - launcher sprawdza latest.json w Releases
-      - name: Adres aktualizacji
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force src\main\resources | Out-Null
-          "url=https://github.com/${{ github.repository }}/releases/download/latest/latest.json" | Out-File -Encoding ascii src\main\resources\update.properties
-
-      # Client ID aplikacji Microsoft (logowanie premium). Ustaw w repozytorium:
-      # Settings > Secrets and variables > Actions > Variables > New variable: MS_CLIENT_ID
-      - name: ID aplikacji Microsoft
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force src\main\resources | Out-Null
-          $id = "${{ vars.MS_CLIENT_ID }}"
-          if (-not $id) { $id = "a33244ce-944d-4cf7-81c4-b5893f5668e4" }
-          "clientId=$id" | Out-File -Encoding ascii src\main\resources\auth.properties
-
-      # Adres serwera znajomych (opcjonalnie). Ustaw w repozytorium:
-      # Settings > Secrets and variables > Actions > Variables > New variable: FRIENDS_URL
-      # Pusty = launcher działa z lokalną listą znajomych (bez potwierdzania zaproszeń)
-      - name: Adres serwera znajomych
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force src\main\resources | Out-Null
-          "url=${{ vars.FRIENDS_URL }}" | Out-File -Encoding ascii src\main\resources\social.properties
-
-      # target/BushLaunch.exe - jeden plik, uruchamiany dwuklikiem (wymaga Javy 17+)
-      - name: Build BushLaunch.exe (jar + launch4j)
-        run: mvn -B package
-
-      # Własny runtime Javy (pełny zestaw modułów - launcher używa go też do uruchamiania gry,
-      # gdy w systemie nie ma pasującej Javy)
-      - name: Runtime Javy (jlink)
-        shell: pwsh
-        run: |
-          jlink --module-path "$env:JAVA_HOME\jmods" --add-modules ALL-MODULE-PATH --output runtime --strip-debug --no-header-files --no-man-pages --compress zip-6
-
-      # Aplikacja z wbudowaną Javą: dist\BushLaunch\BushLaunch.exe
-      - name: Zbuduj aplikację (jpackage app-image)
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force input | Out-Null
-          Copy-Item "target\BushLaunch-$env:APP_VERSION.jar" input\
-          jpackage --type app-image --name BushLaunch --app-version $env:APP_VERSION --vendor BushStar `
-            --input input --main-jar "BushLaunch-$env:APP_VERSION.jar" --main-class pl.bushstar.bushlaunch.BushLaunch `
-            --runtime-image runtime --icon installer\bushlaunch.ico --dest dist
-
-      # Instalator (kreator po polsku/angielsku, skróty, odinstalowanie)
-      - name: Zainstaluj Inno Setup
-        shell: pwsh
-        run: |
-          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
-            choco install innosetup --no-progress -y
-          }
-
-      - name: Zbuduj instalator (BushLaunch-Setup.exe)
-        shell: pwsh
-        run: |
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:APP_VERSION" installer\BushLaunch.iss
-          if (-not (Test-Path dist\BushLaunch-Setup.exe)) { throw "Brak dist\BushLaunch-Setup.exe" }
-
-      # latest.json: wersja + link + SHA-256 instalatora; z niego korzystają automatyczne aktualizacje
-      - name: Zbuduj latest.json
-        shell: pwsh
-        run: |
-          $hash = (Get-FileHash dist\BushLaunch-Setup.exe -Algorithm SHA256).Hash.ToLower()
-          $notes = (git log -1 --pretty=%s)
-          $json = [ordered]@{
-            version = $env:APP_VERSION
-            url     = "https://github.com/${{ github.repository }}/releases/download/latest/BushLaunch-Setup.exe"
-            sha256  = $hash
-            notes   = $notes
-          } | ConvertTo-Json
-          [System.IO.File]::WriteAllText("$PWD\dist\latest.json", $json, (New-Object System.Text.UTF8Encoding($false)))
-          Get-Content dist\latest.json
-
-      # Wersja przenośna bez instalacji (rozpakuj i uruchom)
-      - name: Wersja przenośna (zip)
-        shell: pwsh
-        run: Compress-Archive -Path dist\BushLaunch -DestinationPath dist\BushLaunch-Portable.zip
-
-      - name: Wystaw pliki w Releases
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: BushLaunch (najnowsza wersja)
-          files: |
-            dist/BushLaunch-Setup.exe
-            dist/BushLaunch-Portable.zip
-            dist/latest.json
-            target/BushLaunch.exe
-
+          node-version: 20
+      - run: npm install
+      - run: npm run dist
       - uses: actions/upload-artifact@v4
         with:
-          name: BushLaunch-windows
-          path: |
-            dist/BushLaunch-Setup.exe
-            dist/BushLaunch-Portable.zip
-            target/BushLaunch.exe
+          name: BushLauncher-exe
+          path: dist/*.exe
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: dist/*.exe
