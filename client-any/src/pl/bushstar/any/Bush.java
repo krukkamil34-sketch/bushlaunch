@@ -24,10 +24,10 @@ public final class Bush implements Runnable {
     public static int fps() { return fps; }
     public void run() {
         frame(); long now = System.currentTimeMillis(); count++; if (now - shownAt >= 1000) { if (shownAt != 0) fps = Math.round(count * 1000f / (now - shownAt)); count = 0; shownAt = now; }
-        In.api.size(wh); int w = wh[0], h = wh[1]; if (w < 64 || h < 64) return; int s = Math.max(1, Math.min(w / 640, h / 360)); MinecraftClient mc = mc(); MinecraftClient.Window win = mc.getWindow(); win.w = w; win.h = h; win.sw = (w + s - 1) / s; win.sh = (h + s - 1) / s;
+        In.api.size(wh); int w = wh[0], h = wh[1]; if (w < 64 || h < 64) return; int s = Math.max(1, (int) (Math.min(w / 640f, h / 360f) + .7f)); MinecraftClient mc = mc(); MinecraftClient.Window win = mc.getWindow(); win.w = w; win.h = h; win.sw = (w + s - 1) / s; win.sh = (h + s - 1) / s;
         Game.refresh(); In.api.poll(); In.frame(); boolean g = In.api.grabbed(); if (settle > 0) settle--; if (mc.currentScreen == null) inGame = Game.known ? Game.player() != null : g || settle > 0; mc.player = inGame ? this : null; mc.world = mc.player;
         if (now - tickAt >= 50) { tickAt = now; tick(g); }
-        Screen scr = mc.currentScreen; boolean hud = inGame && !(scr instanceof Ui) && !Game.hideGui() && (Game.known || g || settle > 0); if (!hud && scr == null) { Gl.fresh = true; Mods.dynamic.guard(Mods.dynamic::pace); return; }
+        Screen scr = mc.currentScreen; boolean hud = inGame && !(scr instanceof Ui) && !Game.hideGui() && !Boolean.TRUE.equals(Game.gui()) && (Game.known || g || settle > 0); if (!hud && scr == null) { Gl.fresh = true; Mods.dynamic.guard(Mods.dynamic::pace); return; }
         try { Gl.begin(w, h); if (hud && g && Mods.blur.active()) Mods.blur.guard(() -> Mods.blur.frame(w, h)); else Gl.fresh = true;
             c.begin(win.sw, win.sh, s, w, h); if (hud) { for (HudModule m : Mods.HUD) if (m.active()) m.render(c, win.sw, win.sh, false); if (Mods.cross.active() && g) Mods.cross.guard(() -> Mods.cross.draw(c)); if (Mods.zoom.active()) Mods.zoom.guard(() -> Mods.zoom.overlay(c, win.sw, win.sh)); Toast.draw(c, win.sw, win.sh - 52); }
             if (scr != null) { scr.width = win.sw; scr.height = win.sh; scr.render(c, 0, 0, 1); } c.draw(); Gl.noScissor();
