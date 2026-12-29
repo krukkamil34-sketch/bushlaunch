@@ -9,6 +9,7 @@ public final class In {
     private In() {}
     /** Różnice między GLFW, SDL i LWJGL 2. */
     public interface Api { void start() throws Exception; void size(int[] wh); boolean grabbed(); void grab(boolean v); boolean focused(); String clip() throws Exception; void clip(String s) throws Exception; void ints(int p, IntBuffer b); void bools(int p, ByteBuffer b); void poll(); void opened(); }
+    private static final boolean DEBUG = Boolean.getBoolean("bush.debug");
     public static Api api; private static final boolean[] down = new boolean[1100], game = new boolean[1100]; private static boolean was, lost, first = true; static double dx, dy, gx, gy;
     static MinecraftClient mc() { return MinecraftClient.getInstance(); }
     public static boolean menu() { return mc().currentScreen != null; }
@@ -16,6 +17,7 @@ public final class In {
 
     /** Zwraca true, gdy zdarzenie ma dostać gra. a: 1 – wciśnięcie, 0 – puszczenie, 2 – powtórzenie. */
     static boolean key(int k, int s, int a, int m) {
+        if (DEBUG) Bush.info("klawisz " + k + " " + a + " mysz " + api.grabbed() + " menu " + menu());
         if (k < 0 || k >= down.length) return !menu(); down[k] = a != 0;
         if (menu()) { if (a != 0) { if (k >= 1000) return false; mc().currentScreen.keyPressed(k, s, m); return false; } if (game[k]) { game[k] = false; return true; } return false; }
         boolean g = api.grabbed(); if (a == 1 && g && k == Config.menuKey) { Bush.open(); return false; }
