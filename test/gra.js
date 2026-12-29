@@ -1,0 +1,22 @@
+/* Test w prawdziwej grze (GitHub Actions, Linux z wirtualnym ekranem): node test/gra.js <wersja> <vanilla|fabric> <folder na zrzuty>
+   Uruchamia oficjalne demo Minecrafta silnikiem launchera, wchodzi do świata, naciska prawy Shift i robi zrzuty. Bez konta i bez logowania. */
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const I = require('../engine/install'), Loaders = require('../engine/loaders'), Game = require('../engine/launch'), Ingame = require('../engine/ingame');
+const [ver, loader, out] = process.argv.slice(2), ROOT = path.resolve('test-gry', `${ver}-${loader}`), HOME = path.join(ROOT, 'mc'), DIR = path.join(ROOT, 'inst'), full = loader === 'fabric' && ver === Ingame.VERSION;
+const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), sh = (c, ...a) => { try { return execFileSync(c, a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
+let log = '', ended = false; const shot = (n) => sh('import', '-window', 'root', path.join(out, `${ver}-${loader}-${n}.png`)), until = async (re, s) => { for (let i = 0; i < s && !ended; i++) { if (re.test(log)) return true; await wait(1); } return re.test(log); };
+const click = async (x, y) => { sh('xdotool', 'mousemove', String(x), String(y)); await wait(0.5); sh('xdotool', 'click', '1'); };
+(async () => {
+  fs.mkdirSync(out, { recursive: true }); fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(path.join(DIR, 'options.txt'), 'pauseOnLostFocus:false\nonboardAccessibility:false\ntutorialStep:none\nguiScale:2\nrenderDistance:4\nmaxFps:60\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n');
+  const signal = new AbortController().signal, ctx = { signal, at: () => () => {}, report: () => {} }, id0 = ver === 'latest' ? (await I.getManifest(HOME)).latest.release : ver, v = await I.vanilla(HOME, id0, ctx), need = I.needJava(v), exe = path.join(process.env[`JAVA_HOME_${I.mapJava(need)}_X64`] || process.env.JAVA_HOME, 'bin', 'java');
+  let id = id0; if (loader !== 'vanilla') id = await Loaders.install(HOME, { loader, version: id0, loaderVersion: await Loaders.pick(loader, id0, signal) }, exe, ctx);
+  const p = { id: 'test', version: id0, ramMin: 512, ramMax: 2048, width: 854, height: 480, jvm: '', args: '', extra: ['--demo'], jvmExtra: [full ? await Ingame.full(ROOT) : await Ingame.agent(ROOT, { id: 'test', version: id0 }, DIR, await I.readJson(I.paths(HOME, id0).json), path.join(HOME, 'map.txt'), 'pl', signal)] };
+  console.log(`Minecraft ${id0} ${loader}, Java ${need}: ${exe}`); const child = await Game.start(HOME, id, p, { name: 'Test', uuid: '00000000000000000000000000000001', token: '0' }, DIR, exe, (code) => { ended = true; console.log('koniec gry, kod', code); });
+  for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { log += d; });
+  await until(/Sound engine started|Starting up SoundSystem|textures-atlas/, 180); await wait(25); shot('1-menu-gry'); const w = sh('xdotool', 'search', '--name', 'Minecraft').trim().split('\n').pop(); if (w) { sh('xdotool', 'windowmove', w, '0', '0'); sh('xdotool', 'windowactivate', w); } console.log('okno', w, sh('xdotool', 'getwindowgeometry', w).replace(/\s+/g, ' ')); await wait(2);
+  if (full) { await click(210, 187); await wait(8); shot('2-swiaty'); await click(272, 446); } else await click(427, 238);
+  await until(/logged in with entity id/, 120); await wait(15); shot('3-swiat'); sh('xdotool', 'key', 'Shift_R'); await wait(4); shot('4-menu-klienta'); sh('xdotool', 'key', 'Shift_R'); await wait(2); sh('xdotool', 'keydown', 'c'); await wait(2); shot('5-zoom'); sh('xdotool', 'keyup', 'c'); await wait(2); shot('6-po');
+  child.kill(); await wait(3); fs.writeFileSync(path.join(out, `${ver}-${loader}.log`), log); const mine = log.split('\n').filter((l) => /BushClient|\[bushclient|bushclient/i.test(l)); console.log(mine.slice(0, 60).join('\n')); console.log('--- ostatnie wpisy\n' + log.split('\n').slice(-25).join('\n'));
+  const ready = full ? /\[BushClient\] [\d.]+ - modulow: 50/.test(log) : /\[BushClient\] [\d.]+ \(\w+\) - modulow/.test(log), world = /logged in with entity id/.test(log), bad = /\[BushClient\].*(wylaczony|nie wystartowal|zatrzymany po bledzie|Modul )|Mixin apply for mod bushclient failed/.test(log);
+  console.log(`WYNIK ${id0} ${loader}: klient ${ready ? 'TAK' : 'NIE'}, swiat ${world ? 'TAK' : 'NIE'}, bledy ${bad ? 'TAK' : 'NIE'}`); process.exit(ready && world && !bad ? 0 : 1);
+})().catch((e) => { console.error(e); process.exit(1); });

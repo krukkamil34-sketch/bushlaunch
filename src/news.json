@@ -1,6 +1,129 @@
 [
-  { "tag": "AKTUALIZACJA", "title": "Szybszy start gry", "body": "Launcher sprawdza tylko brakujące pliki, dzięki czemu start jest znacznie szybszy.", "date": "2026-12-01" },
-  { "tag": "NOWOŚĆ", "title": "Zapamiętywanie sesji", "body": "Po zalogowaniu przez Microsoft launcher pamięta konto – nie musisz logować się przy każdym uruchomieniu.", "date": "2026-11-28" },
-  { "tag": "NOWOŚĆ", "title": "Wszystkie wersje Minecrafta", "body": "Release, snapshoty oraz stare wersje beta i alpha – wybierz dowolną w zakładce Wersje.", "date": "2026-11-20" },
-  { "tag": "INFO", "title": "Automatyczna Java", "body": "Launcher sam pobiera odpowiednią Javę dla wybranej wersji gry.", "date": "2026-11-15" }
+  {
+    "tag": "Nowość",
+    "title": "Ekran startowy, serwery i wydajność",
+    "body": "Wszystko pod ręką: status serwerów, wykresy, statystyki, aktualności i pomoc. Launcher mówi też po angielsku.",
+    "date": "2026-12-27",
+    "cover": "home",
+    "details": "Ekran startowy pokazuje najważniejsze rzeczy od razu: ostatnie profile, ulubione serwery, aktualizacje i wiadomości. Sekcje możesz przestawiać i ukrywać. Osobna zakładka Wydajność pokazuje, ile procesora i pamięci zajmuje komputer, a ile sama gra.",
+    "changes": [
+      "Ekran startowy z sekcjami do ułożenia",
+      "Serwery: status, ping, liczba graczy i szybkie dołączanie",
+      "Wykresy procesora i pamięci",
+      "Statystyki czasu gry, zapisane tylko na Twoim komputerze",
+      "Język polski i angielski"
+    ]
+  },
+  {
+    "tag": "Nowość",
+    "title": "Konta, aktualizacje i powiadomienia",
+    "body": "Przełączaj konta jednym kliknięciem. Launcher sam odnawia sesje i podpowiada, dlaczego gra się zamknęła.",
+    "date": "2026-12-27",
+    "cover": "accounts",
+    "details": "Możesz dodać kilka kont Microsoft i przełączać je bez ponownego logowania. Hasło wpisujesz tylko na stronie Microsoft, a sesję launcher trzyma zaszyfrowaną. Gdy gra się zamknie przez błąd, zobaczysz prawdopodobną przyczynę i sposób naprawy.",
+    "changes": [
+      "Zakładka Konta z kontem domyślnym i statusem sesji",
+      "Automatyczne odnawianie sesji",
+      "Aktualizacje Bush Client prosto z launchera",
+      "Centrum powiadomień",
+      "Podpowiedzi po awarii gry"
+    ]
+  },
+  {
+    "tag": "Nowość",
+    "title": "Mody i shadery z Modrinth",
+    "body": "Szukaj i instaluj dodatki bez wychodzenia z launchera. Wymagane biblioteki dodają się same.",
+    "date": "2026-12-27",
+    "cover": "mods",
+    "details": "Zakładki Mody, Modpacki, Resource packi i Shadery korzystają z katalogu Modrinth. Launcher dobiera pliki do wersji gry i loadera w Twoim profilu, a przed instalacją sprawdza, czy nic się ze sobą nie gryzie.",
+    "changes": [
+      "Wyszukiwarka z filtrami i opisami projektów",
+      "Automatyczne dodawanie wymaganych bibliotek",
+      "Wykrywanie konfliktów między modami",
+      "Aktualizacje dodatków",
+      "Własne modpacki w formacie .mrpack"
+    ]
+  },
+  {
+    "tag": "Nowość",
+    "title": "Osobne profile i loadery",
+    "body": "Każdy profil ma własne mody, światy i ustawienia. Do wyboru Fabric, Forge, NeoForge i Quilt.",
+    "date": "2026-12-27",
+    "cover": "profiles",
+    "details": "Profil to osobna gra z własną wersją, modami, światami i ustawieniami. Zmiana w jednym profilu nie psuje pozostałych, więc możesz mieć obok siebie czyste survivalowe światy i duży modpack.",
+    "changes": [
+      "Osobne foldery dla każdego profilu",
+      "Fabric, Forge, NeoForge i Quilt",
+      "Duplikowanie, import i eksport profili",
+      "Kopie zapasowe światów i ustawień",
+      "Pamięć i Java ustawiane dla profilu"
+    ]
+  },
+  {
+    "tag": "Nowość",
+    "title": "Nowy wygląd Bush Client",
+    "body": "Motywy, własne tła, biblioteka skinów z podglądem 3D i menu, które ułożysz po swojemu.",
+    "date": "2026-12-27",
+    "cover": "ui",
+    "details": "Launcher ma teraz własny charakter i możesz go dopasować do siebie. Wybierz gotowy motyw albo ustaw kolory, tło i efekty samodzielnie. Na słabszym komputerze włączysz tryb wydajności, który wyłącza animacje.",
+    "changes": [
+      "Gotowe motywy i własne tła",
+      "Biblioteka skinów z podglądem 3D",
+      "Menu z kolejnością zakładek do ustawienia",
+      "Rozmycie, cienie i poświata do regulacji",
+      "Tryb wydajności"
+    ]
+  },
+  {
+    "tag": "Aktualizacja",
+    "title": "Szybszy start gry",
+    "body": "Launcher sprawdza tylko brakujące pliki, dzięki czemu start jest znacznie szybszy.",
+    "date": "2026-12-01",
+    "cover": "speed",
+    "details": "Launcher pamięta, które pliki są już na dysku. Przy kolejnym uruchomieniu nie pobiera wszystkiego od nowa, tylko uzupełnia to, czego brakuje.",
+    "changes": [
+      "Sprawdzanie tylko brakujących plików",
+      "Kilka pobierań naraz",
+      "Przerwane pobieranie ponawia się samo"
+    ]
+  },
+  {
+    "tag": "Nowość",
+    "title": "Zapamiętywanie sesji",
+    "body": "Po zalogowaniu przez Microsoft launcher pamięta konto – nie musisz logować się przy każdym uruchomieniu.",
+    "date": "2026-11-28",
+    "cover": "session",
+    "details": "Logujesz się raz, a launcher przy kolejnym starcie odnawia sesję sam. Jeśli Microsoft poprosi o ponowne logowanie, launcher powie o tym wprost.",
+    "changes": [
+      "Zapamiętane konto po zamknięciu launchera",
+      "Sesja zaszyfrowana przez system",
+      "Wylogowanie jednym przyciskiem"
+    ]
+  },
+  {
+    "tag": "Nowość",
+    "title": "Wszystkie wersje Minecrafta",
+    "body": "Release, snapshoty oraz stare wersje beta i alpha – wybierz dowolną w zakładce Wersje.",
+    "date": "2026-11-20",
+    "cover": "versions",
+    "details": "Lista obejmuje wszystkie wersje udostępniane przez Mojang, od pierwszych wersji alpha po najnowsze snapshoty. Wybierz wersję i kliknij Zainstaluj, a launcher pobierze resztę.",
+    "changes": [
+      "Pełne wydania, snapshoty, beta i alpha",
+      "Wyszukiwarka i filtry wersji",
+      "Sprawdzanie i naprawa plików gry"
+    ]
+  },
+  {
+    "tag": "Info",
+    "title": "Automatyczna Java",
+    "body": "Launcher sam pobiera odpowiednią Javę dla wybranej wersji gry.",
+    "date": "2026-11-15",
+    "cover": "java",
+    "details": "Różne wersje Minecrafta potrzebują różnych wersji Javy. Launcher sprawdza, której wymaga Twoja gra, i pobiera ją do własnego folderu, więc nie musisz niczego instalować w systemie.",
+    "changes": [
+      "Java dobierana do wersji gry",
+      "Pobieranie bez zmian w systemie",
+      "Możliwość wskazania własnej Javy w profilu"
+    ]
+  }
 ]

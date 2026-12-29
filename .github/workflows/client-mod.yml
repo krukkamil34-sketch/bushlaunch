@@ -1,0 +1,52 @@
+name: Klient w prawdziwej grze
+
+on:
+  push:
+    branches: ['bush-client-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zrodla:
+    name: Kompilacja pełnej edycji
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - run: gradle build --no-daemon
+        working-directory: client-mod
+  gra:
+    name: ${{ matrix.v }} ${{ matrix.l }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { v: 1.21.4, l: fabric }
+          - { v: 1.21.4, l: vanilla }
+          - { v: 1.8.9, l: vanilla }
+          - { v: 1.12.2, l: vanilla }
+          - { v: 1.16.5, l: vanilla }
+          - { v: 1.20.1, l: vanilla }
+          - { v: 1.21.8, l: fabric }
+          - { v: latest, l: vanilla }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "8\n17\n21\n25" }
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: sudo apt-get update && sudo apt-get install -y xvfb openbox xdotool imagemagick x11-xserver-utils libgl1-mesa-dri libopenal1
+      - run: |
+          Xvfb :9 -screen 0 1024x640x24 +extension GLX +extension RANDR & export DISPLAY=:9 LIBGL_ALWAYS_SOFTWARE=1; sleep 2; openbox & sleep 1
+          node test/gra.js ${{ matrix.v }} ${{ matrix.l }} zrzuty
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "gra-${{ matrix.v }}-${{ matrix.l }}", path: zrzuty }

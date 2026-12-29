@@ -1,0 +1,1 @@
+package org.lwjgl.system; public class MemoryUtil { public static int memGetInt(long p){return 0;} public static short memGetShort(long p){return 0;} public static byte memGetByte(long p){return 0;} public static float memGetFloat(long p){return 0;} public static long memGetAddress(long p){return 0;} public static String memUTF8(long p){return "";} }

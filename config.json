@@ -1,5 +1,9 @@
 {
   "serverName": "BUSHSTAR.PL",
-  "friends": ["Notch", "jeb_", "Dinnerbone"],
-  "newsUrl": ""
+  "newsUrl": "",
+  "msClientId": "",
+  "updateRepo": "krukkamil34-sketch/bushlaunch",
+  "discordId": "",
+  "discordInvite": "",
+  "supportEmail": ""
 }

@@ -1,0 +1,1 @@
+package org.lwjgl.sdl; public class SDLKeyboard { public static boolean SDL_StartTextInput(long w){return true;} public static boolean SDL_StopTextInput(long w){return true;} public static boolean SDL_TextInputActive(long w){return false;} }

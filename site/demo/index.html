@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bush Client</title>
+<meta name="claude:search" content="Klikalny podgląd interfejsu launchera Minecraft Bush Client: menu główne z postacią 3D, biblioteka skinów, motywy, własne tła, profile gry i ekran instalacji. Dane konta i historia są przykładowe.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div id="bgSharp"></div><div id="bgBlur"></div><div class="veil"></div><div id="motes"></div></div>
+<div class="app" id="app">
+  <header class="titlebar">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v3h3v3h2v9h-3v3h-5v2h-4v-2H5v-3H2V8h2V5h3z" fill="var(--accent)"/><path d="M8 7h6v2h1v2h-1v1h2v4h-1v1H8zm2 2v2h3V9zm0 4v2h3v-2z" fill="var(--on-accent)"/></svg><b>Bush Client</b><span id="appVersion"></span></div>
+    <div class="winctl">
+      <button id="bell" data-a="bell" aria-haspopup="true"></button>
+      <button data-a="win:min" aria-label="Minimalizuj"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button>
+      <button data-a="win:max" aria-label="Maksymalizuj"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg></button>
+      <button data-a="win:close" class="close" aria-label="Zamknij"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button>
+    </div>
+  </header>
+
+  <div class="login" id="login" hidden>
+    <div class="login-in">
+      <h1>Bush Client</h1>
+      <p>Zaloguj się kontem Microsoft, na którym masz Minecraft Java Edition.</p>
+      <div id="loginGo"><button class="play" data-a="login"><svg class="ms" viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M11 0h10v10H11z"/><path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/></svg><span>Zaloguj przez Microsoft</span></button>
+      <button class="btn ghost" data-a="enter">Rozejrzyj się bez logowania</button></div>
+      <div id="loginWait" hidden><p></p><div class="bar1"><i></i></div><button class="btn ghost" data-a="loginCancel">Anuluj</button></div>
+      <p style="font-size:14px">To podgląd w przeglądarce. Konto, historia i pobieranie są przykładowe.</p>
+      <p class="err" id="loginErr" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="shell" id="shell">
+    <aside class="side">
+      <nav id="nav" aria-label="Zakładki"></nav>
+      <button class="pill" id="jobPill" data-a="showJob" hidden></button>
+      <button class="me" data-a="go:account" id="me"></button>
+    </aside>
+    <main id="main">
+      <section class="page" id="p-home"><div class="htop panel"><div id="homeTop"></div><div class="hst" id="homeStand"></div></div><div id="homeDash"></div></section>
+      <section class="page" id="p-play">
+        <div class="stand" id="stand"></div>
+        <div class="hero"><h1>Twój świat<br>czeka</h1><p id="lastLine"></p><div id="recent" class="chips"></div></div>
+        <div class="dock panel">
+          <div class="picks" id="dockProf"></div>
+          <button class="play" id="playBtn" data-a="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h3v3h3v3h3v6h-3v3h-3v3H7z"/></svg><span id="playText">Graj</span></button>
+        </div>
+      </section>
+      <section class="page" id="p-profiles"></section>
+      <section class="page" id="p-versions"></section>
+      <section class="page" id="p-fps"></section>
+      <section class="page" id="p-skins">
+        <div class="head"><h2>Skiny</h2><div class="acts"><button class="btn" data-a="skinFromAcc">Pobierz z konta</button><button class="btn primary" data-a="skinUpload">Wgraj skin PNG</button></div></div>
+        <div class="skins"><div class="panel viewer"><div class="v3d" id="v3d"></div><div class="vbar" id="vbar"></div><div id="skinInfo"></div></div><div id="skinLib"></div></div>
+      </section>
+      <section class="page" id="p-packs"></section>
+      <section class="page" id="p-rps"></section>
+      <section class="page" id="p-shaders"></section>
+      <section class="page" id="p-library"></section>
+      <section class="page" id="p-mods"></section>
+      <section class="page" id="p-news"></section>
+      <section class="page" id="p-account"></section>
+      <section class="page" id="p-accounts"></section>
+      <section class="page" id="p-servers"></section>
+      <section class="page" id="p-perf"></section>
+      <section class="page" id="p-stats"></section>
+      <section class="page" id="p-backups"></section>
+      <section class="page" id="p-help"></section>
+      <section class="page" id="p-look"></section>
+      <section class="page" id="p-settings"></section>
+    </main>
+  </div>
+</div>
+<div class="install" id="install" hidden><div class="ibox panel" role="dialog" aria-label="Instalacja"><canvas id="chunk" width="420" height="300"></canvas><div><h2 id="iTitle"></h2><div id="iGo"><ol id="iSteps"></ol><div class="xp" id="xp"></div><div class="row"><span id="iPct"></span><span class="mut" id="iSpeed"></span></div><p class="mut file" id="iFile"></p><div class="acts"><button class="btn danger" data-a="cancelJob">Anuluj</button><button class="btn ghost" data-a="hideInstall">Ukryj</button></div></div><div id="iErr" role="alert" hidden><h3>Nie udało się</h3><p id="iErrT"></p><div id="iDiag"></div><p class="mut">Pobrane pliki zostają, więc kolejna próba będzie szybsza.</p><div class="acts"><button class="btn primary" id="iAgain">Spróbuj ponownie</button><button class="btn" data-a="reportErr">Skopiuj raport</button><button class="btn ghost" data-a="hideInstall">Zamknij</button></div></div></div></div></div>
+<div class="modal" id="modal" hidden><div class="mbox panel" role="dialog" aria-modal="true" id="mbox"></div></div>
+<div class="blocks" id="blocks" aria-hidden="true"></div>
+<aside class="center panel" id="center" aria-label="Powiadomienia" hidden></aside>
+<div id="notes" aria-live="polite"></div>
+<div class="toast panel" id="toast" role="status" hidden></div>
+<input type="file" id="file" hidden>
+<script src="preview-data.js"></script>
+<script src="preview.js"></script>
+<script src="vendor/skinview3d.bundle.js"></script>
+<script src="i18n.js"></script>
+<script src="preview-data.js"></script>
+<script src="preview.js"></script>
+<script src="vendor/marked.js"></script>
+<script src="preview-data.js"></script>
+<script src="preview.js"></script>
+<script src="vendor/purify.js"></script>
+<script src="scene.js"></script>
+<script src="covers.js"></script>
+<script src="skins.js"></script>
+<script src="profiles.js"></script>
+<script src="addons.js"></script>
+<script src="account.js"></script>
+<script src="extra.js"></script>
+<script src="theme.js"></script>
+<script src="news.js"></script>
+<script src="fps.js"></script>
+<script src="helpdata.js"></script>
+<script src="help.js"></script>
+<script src="app.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

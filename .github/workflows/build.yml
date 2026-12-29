@@ -1,8 +1,9 @@
-name: Build BushLauncher
+name: Build Bush Client
 
 on:
   push:
     tags: ['v*']
+    branches: ['bush-client-*'] # sama kompilacja i test, bez wydania
   workflow_dispatch:
 
 permissions:
@@ -15,14 +16,30 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install
-      - run: npm run dist
+      - run: node test/setup.test.js
+      - run: node test/fps.test.js
+      - run: node test/ingame.test.js
+      - name: Budowanie instalatora
+        run: npm run dist
+        env:
+          # Opcjonalny podpis cyfrowy: dodaj oba sekrety w ustawieniach repozytorium
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+      - name: Sprawdzenie instalatora na Windows
+        shell: powershell
+        run: scripts\smoke.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: BushLauncher-exe
-          path: dist/*.exe
+          name: BushClient-exe
+          path: |
+            dist/BushClient-Setup.exe
+            dist/latest.yml
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          files: dist/*.exe
+          files: |
+            dist/BushClient-Setup.exe
+            dist/latest.yml
+          body_path: CHANGELOG.md
