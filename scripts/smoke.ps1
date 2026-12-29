@@ -35,6 +35,7 @@ Start-Sleep 3
 
 Start-Process $exe -ArgumentList '--uninstall', '/S' -Wait
 $n = 0; while ((Test-Path -LiteralPath $dir) -and $n++ -lt 60) { Start-Sleep 1 }
+if (Test-Path -LiteralPath $dir) { Get-ChildItem -LiteralPath $dir -Force | Select-Object -First 20 | ForEach-Object { Write-Host "  zostało: $($_.Name)" }; Get-ChildItem $env:TEMP -Filter 'bush-uninstall-*' | ForEach-Object { Write-Host "  skrypt: $($_.Name)" }; Get-Process | Where-Object { $_.ProcessName -match 'Bush|powershell' } | ForEach-Object { Write-Host "  proces: $($_.ProcessName) $($_.Id)" } }
 Check 'pliki launchera usunięte' (-not (Test-Path -LiteralPath $dir))
 Check 'wpis i skróty usunięte' (-not (Test-Path $key) -and -not (Test-Path $desk) -and -not (Test-Path $menu))
 Check 'świat został' (Test-Path "$data\instances\test\saves\Swiat\level.dat")

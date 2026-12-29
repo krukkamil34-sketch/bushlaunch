@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const I = require('../engine/install'), Loaders = require('../engine/loaders'), Game = require('../engine/launch'), Ingame = require('../engine/ingame');
 const [ver, loader, out] = process.argv.slice(2), ROOT = path.resolve('test-gry', `${ver}-${loader}`), HOME = path.join(ROOT, 'mc'), DIR = path.join(ROOT, 'inst'), full = loader === 'fabric' && ver === Ingame.VERSION;
-const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), sh = (c, ...a) => { try { return execFileSync(c, a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
+const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), sh = (c, ...a) => { try { return execFileSync(c, a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 20000 }); } catch { return ''; } };
 let log = '', ended = false; const shot = (n) => sh('import', '-window', 'root', path.join(out, `${ver}-${loader}-${n}.png`)), until = async (re, s) => { for (let i = 0; i < s && !ended; i++) { if (re.test(log)) return true; await wait(1); } return re.test(log); };
 const click = async (x, y) => { sh('xdotool', 'mousemove', String(x), String(y)); await wait(0.5); sh('xdotool', 'click', '1'); };
 (async () => {
@@ -16,7 +16,8 @@ const click = async (x, y) => { sh('xdotool', 'mousemove', String(x), String(y))
   await until(/Sound engine started|Starting up SoundSystem|textures-atlas/, 180); await wait(25); shot('1-menu-gry'); const w = sh('xdotool', 'search', '--name', 'Minecraft').trim().split('\n').pop(); if (w) { sh('xdotool', 'windowmove', w, '0', '0'); sh('xdotool', 'windowactivate', w); } console.log('okno', w, sh('xdotool', 'getwindowgeometry', w).replace(/\s+/g, ' ')); await wait(2);
   if (full) { await click(210, 187); await wait(8); shot('2-swiaty'); await click(272, 446); } else await click(427, 238);
   await until(/logged in with entity id/, 120); await wait(15); shot('3-swiat'); sh('xdotool', 'key', 'Shift_R'); await wait(4); shot('4-menu-klienta'); sh('xdotool', 'key', 'Shift_R'); await wait(2); sh('xdotool', 'keydown', 'c'); await wait(2); shot('5-zoom'); sh('xdotool', 'keyup', 'c'); await wait(2); shot('6-po');
-  child.kill(); await wait(3); fs.writeFileSync(path.join(out, `${ver}-${loader}.log`), log); const mine = log.split('\n').filter((l) => /BushClient|\[bushclient|bushclient/i.test(l)); console.log(mine.slice(0, 60).join('\n')); console.log('--- ostatnie wpisy\n' + log.split('\n').slice(-25).join('\n'));
+  for (const f of fs.readdirSync(out).filter((x) => x.startsWith(`${ver}-${loader}-`) && x.endsWith('.png')).sort()) { const j = path.join(ROOT, 'm.jpg'); sh('convert', path.join(out, f), '-resize', '760x', '-quality', '45', j); if (fs.existsSync(j)) console.log(`OBRAZ ${f} ${fs.readFileSync(j).toString('base64')}`); }
+  child.kill('SIGKILL'); await wait(2); fs.writeFileSync(path.join(out, `${ver}-${loader}.log`), log); const mine = log.split('\n').filter((l) => /BushClient|\[bushclient|bushclient/i.test(l)); console.log(mine.slice(0, 60).join('\n')); console.log('--- ostatnie wpisy\n' + log.split('\n').slice(-25).join('\n'));
   const ready = full ? /\[BushClient\] [\d.]+ - modulow: 50/.test(log) : /\[BushClient\] [\d.]+ \(\w+\) - modulow/.test(log), world = /logged in with entity id/.test(log), bad = /\[BushClient\].*(wylaczony|nie wystartowal|zatrzymany po bledzie|Modul )|Mixin apply for mod bushclient failed/.test(log);
   console.log(`WYNIK ${id0} ${loader}: klient ${ready ? 'TAK' : 'NIE'}, swiat ${world ? 'TAK' : 'NIE'}, bledy ${bad ? 'TAK' : 'NIE'}`); process.exit(ready && world && !bad ? 0 : 1);
 })().catch((e) => { console.error(e); process.exit(1); });

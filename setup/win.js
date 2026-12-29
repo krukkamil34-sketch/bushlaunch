@@ -24,7 +24,8 @@ module.exports = ({ shell, app }) => {
     unlink(k) { fs.rmSync(links()[k], { force: true }); },
     /* Launcher zapisuje swój numer procesu; sprawdzamy, czy to nadal on, a nie inny program z tym samym numerem */
     async running(pidFile) { let pid; try { pid = parseInt(fs.readFileSync(pidFile, 'utf8'), 10); } catch { return false; } if (!pid) return false; try { return (await run(sys('tasklist.exe'), ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'])).toLowerCase().includes('"bush client.exe"'); } catch { return false; } },
-    cleaner(script, list) { spawn(sys('WindowsPowerShell\\v1.0\\powershell.exe'), ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', script, '-P', String(process.pid), '-L', list], { detached: true, stdio: 'ignore', windowsHide: true, cwd: os.tmpdir() }).unref(); }
+    /* PowerShell nie startuje bez konsoli (tak działa samo detached), dlatego uruchamia go cmd przez start, z własną, zminimalizowaną */
+    cleaner(script, list) { spawn(sys('cmd.exe'), ['/d', '/s', '/c', `"start "" /min "${sys('WindowsPowerShell\\v1.0\\powershell.exe')}" -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "${script}" -P ${process.pid} -L "${list}""`], { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true, cwd: os.tmpdir() }).unref(); }
   };
 };
 module.exports.parseReg = parseReg;
