@@ -18,7 +18,7 @@ const gameSteps = (p) => ['files', 'libs', 'assets', 'java', ...(p.loader === 'v
 const LOADER = { vanilla: 'Vanilla', fabric: 'Fabric', forge: 'Forge', neoforge: 'NeoForge', quilt: 'Quilt' };
 const PART = { settings: 'Ustawienia profilu', mods: 'Mody', config: 'Konfiguracja modów', resourcepacks: 'Resource packi', shaderpacks: 'Shadery', saves: 'Światy', options: 'Opcje gry i lista serwerów' };
 const TPL = { // punkty startowe; wszystko da się potem zmienić
-  survival: ['Survival', 'Czysty Minecraft bez modów', '', 'vanilla', 'grass', 'dawn'], pvp: ['PvP', 'Minecraft 1.8.9 z miejscem na dodatki', '1.8.9', 'forge', 'sword', 'nether'], modded: ['Modded', 'Fabric i Twoje mody', '', 'fabric', 'chest', 'cherry'],
+  survival: ['Survival', 'Zwykła gra na najnowszej wersji', '', 'vanilla', 'grass', 'dawn'], pvp: ['PvP', 'Minecraft 1.8.9 z miejscem na dodatki', '1.8.9', 'forge', 'sword', 'nether'], modded: ['Modded', 'Fabric i Twoje mody', '', 'fabric', 'chest', 'cherry'],
   skyblock: ['SkyBlock', 'Osobna konfiguracja do SkyBlocka', '', 'vanilla', 'island', 'end'], hardcore: ['Hardcore', 'Jedno życie, osobne światy', '', 'vanilla', 'skull', 'ocean'], performance: ['Performance', 'Fabric pod mody wydajnościowe', '', 'fabric', 'bolt', 'snow'], blank: ['Własny', '', '', 'vanilla', 'gem', 'photo']
 };
 const PS = { list: [], active: '', def: '', edit: '', edTab: 'general', pop: '', backups: [], loaders: {}, java: null, sys: { total: 8192, free: 4096 }, q: '', latest: null };

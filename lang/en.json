@@ -1505,5 +1505,6 @@
  "Profile Vanilla przejdą na Fabric i dostaną mody oraz ustawienia grafiki przy następnym starcie. Przed zmianą powstanie kopia ustawień.": "Vanilla profiles will switch to Fabric and get mods and graphics settings on the next start. Settings are backed up first.",
  "Włączono w profilach: {0}": "Turned on in profiles: {0}",
  "Pełna edycja: 51 modułów. W grze naciśnij prawy Shift.": "Full edition: 51 modules. Press Right Shift in game.",
- "Pełna edycja: 51 modułów. W grze otwiera ją prawy Shift.": "Full edition: 51 modules. Right Shift opens it in game."
+ "Pełna edycja: 51 modułów. W grze otwiera ją prawy Shift.": "Full edition: 51 modules. Right Shift opens it in game.",
+ "Zwykła gra na najnowszej wersji": "The regular game on the newest version"
 }
