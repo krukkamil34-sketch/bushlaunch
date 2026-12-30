@@ -1,0 +1,11 @@
+name: Budowa klas gry
+on: { push: { branches: ['bush-client-3.1.0'], paths: ['test/klasy.js', '.github/workflows/klasy.yml'] } }
+jobs:
+  klasy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: npm ci --ignore-scripts
+      - run: node test/klasy.js 1.7.10 1.8.9 1.12.2 1.13.2 1.14.3 1.14.4 1.15.2 1.16.5 1.17.1 1.18.2 1.19.2 1.19.4 1.20.1 1.20.4 1.20.6 1.21.1 1.21.4 1.21.8 1.21.11 latest
