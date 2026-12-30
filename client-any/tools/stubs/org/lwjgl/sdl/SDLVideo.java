@@ -1,0 +1,1 @@
+package org.lwjgl.sdl; import java.nio.*; public class SDLVideo { public static long SDL_GL_GetCurrentWindow(){return 0;} public static boolean SDL_GetWindowSizeInPixels(long w,IntBuffer a,IntBuffer b){return true;} public static boolean SDL_GetWindowSize(long w,IntBuffer a,IntBuffer b){return true;} public static long SDL_GetWindowFlags(long w){return 0;} }

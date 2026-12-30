@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "bushclient",
+  "version": "1.2.0",
+  "name": "Bush Client",
+  "description": "Klient Bush Client działający wewnątrz Minecrafta: HUD, edytor, wygląd, kosmetyki, profile i narzędzia wydajności. Prawy Shift otwiera menu.",
+  "authors": ["BUSHSTAR.PL"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/bushclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.bushstar.client.Bush"] },
+  "mixins": ["bushclient.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.4", "java": ">=21" }
+}

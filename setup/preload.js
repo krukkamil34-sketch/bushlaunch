@@ -1,0 +1,2 @@
+const { contextBridge, ipcRenderer: r } = require('electron'); const inv = (c) => (...a) => r.invoke(`setup:${c}`, ...a);
+contextBridge.exposeInMainWorld('setup', { info: inv('info'), check: inv('check'), browse: inv('browse'), install: inv('install'), uninstall: inv('uninstall'), cancel: inv('cancel'), log: inv('log'), finish: inv('finish'), closeLauncher: inv('closeLauncher'), min: () => r.send('win:min'), close: () => r.send('win:close'), on: (c, f) => r.on(`setup:${c}`, (_e, d) => f(d)) });

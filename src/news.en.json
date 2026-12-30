@@ -1,0 +1,129 @@
+[
+  {
+    "tag": "New",
+    "title": "Home screen, servers and performance",
+    "body": "Everything at hand: server status, charts, statistics, news and help. The launcher also speaks English now.",
+    "date": "2026-12-27",
+    "cover": "home",
+    "details": "The home screen shows what matters right away: recent profiles, favorite servers, updates and news. You can move and hide its sections. A separate Performance tab shows how much processor and memory the computer uses, and how much goes to the game.",
+    "changes": [
+      "Home screen with sections you arrange",
+      "Servers: status, ping, player count and quick join",
+      "Processor and memory charts",
+      "Game time statistics kept only on your computer",
+      "Polish and English"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "Accounts, updates and notifications",
+    "body": "Switch accounts with one click. The launcher renews sessions and tells you why the game closed.",
+    "date": "2026-12-27",
+    "cover": "accounts",
+    "details": "You can add several Microsoft accounts and switch between them without signing in again. You only type your password on the Microsoft page, and the launcher keeps the session encrypted. If the game crashes, you’ll see the likely cause and a way to fix it.",
+    "changes": [
+      "Accounts tab with a default account and session status",
+      "Sessions renew on their own",
+      "Bush Client updates inside the launcher",
+      "Notification center",
+      "Hints after a game crash"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "Mods and shaders from Modrinth",
+    "body": "Search and install add-ons without leaving the launcher. Required libraries are added automatically.",
+    "date": "2026-12-27",
+    "cover": "mods",
+    "details": "The Mods, Modpacks, Resource packs and Shaders tabs use the Modrinth catalog. The launcher picks files for the game version and loader in your profile, and checks for clashes before installing.",
+    "changes": [
+      "Search with filters and project descriptions",
+      "Required libraries added automatically",
+      "Conflict detection between mods",
+      "Add-on updates",
+      "Your own modpacks in the .mrpack format"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "Separate profiles and loaders",
+    "body": "Each profile has its own mods, worlds and settings. Choose Fabric, Forge, NeoForge or Quilt.",
+    "date": "2026-12-27",
+    "cover": "profiles",
+    "details": "A profile is a separate game with its own version, mods, worlds and settings. A change in one profile doesn’t break the others, so clean survival worlds can sit next to a big modpack.",
+    "changes": [
+      "Separate folders for each profile",
+      "Fabric, Forge, NeoForge and Quilt",
+      "Duplicating, importing and exporting profiles",
+      "Backups of worlds and settings",
+      "Memory and Java set per profile"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "A new look for Bush Client",
+    "body": "Themes, custom backgrounds, a skin library with a 3D preview and a menu you arrange your way.",
+    "date": "2026-12-27",
+    "cover": "ui",
+    "details": "The launcher now has its own character, and you can make it yours. Pick a ready theme or set the colors, background and effects. On a weaker computer, performance mode turns animations off.",
+    "changes": [
+      "Ready themes and custom backgrounds",
+      "Skin library with a 3D preview",
+      "A menu with tabs in your order",
+      "Adjustable blur, shadows and glow",
+      "Performance mode"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "Faster game start",
+    "body": "The launcher checks only missing files, so the game starts much faster.",
+    "date": "2026-12-01",
+    "cover": "speed",
+    "details": "The launcher remembers which files are already on the disk. The next time you play, it doesn’t download everything again, only what’s missing.",
+    "changes": [
+      "Only missing files are checked",
+      "Several downloads at once",
+      "Interrupted downloads retry on their own"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "Session memory",
+    "body": "After you sign in with Microsoft, the launcher remembers your account.",
+    "date": "2026-11-28",
+    "cover": "session",
+    "details": "You sign in once, and the launcher renews the session at the next start. If Microsoft asks you to sign in again, the launcher tells you plainly.",
+    "changes": [
+      "Account remembered after closing the launcher",
+      "Session encrypted by the system",
+      "Sign out with one button"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "Every Minecraft version",
+    "body": "Releases, snapshots and old beta and alpha versions – pick any in the Versions tab.",
+    "date": "2026-11-20",
+    "cover": "versions",
+    "details": "The list covers every version Mojang makes available, from the first alphas to the latest snapshots. Pick a version and click Install, and the launcher downloads the rest.",
+    "changes": [
+      "Full releases, snapshots, beta and alpha",
+      "Version search and filters",
+      "Game file check and repair"
+    ]
+  },
+  {
+    "tag": "New",
+    "title": "Automatic Java",
+    "body": "The launcher downloads the right Java for the chosen game version.",
+    "date": "2026-11-15",
+    "cover": "java",
+    "details": "Different Minecraft versions need different Java versions. The launcher checks which one your game needs and downloads it to its own folder, so you don’t have to install anything on the system.",
+    "changes": [
+      "Java matched to the game version",
+      "Downloaded without changing the system",
+      "Your own Java can be set in a profile"
+    ]
+  }
+]

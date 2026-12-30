@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bush Client – strona launchera</title>
+<meta name="claude:search" content="Strona launchera Minecraft Java Edition Bush Client na Windows. Tłem jest świat 3D z bloków, w który schodzi się przy przewijaniu w którym można kopać, budować i szukać skarbów. Na stronie jest też przymierzalnia skinów, pobieranie instalatora, działający pokaz launchera, motywy, FPS Boost, instalacja i pytania.">
+<meta name="description" content="Launcher Minecraft Java Edition na Windows. Profile, mody z Modrinth, FPS Boost, serwery i skiny w jednym oknie.">
+<meta property="og:title" content="Bush Client">
+<meta property="og:description" content="Launcher Minecraft Java Edition na Windows. Wypróbuj go w przeglądarce i pobierz.">
+<meta name="theme-color" content="#080d11">
+<link rel="icon" href="img/ikona.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="bar"><div class="in"><a class="logo" href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v3h3v3h2v9h-3v3h-5v2h-4v-2H5v-3H2V8h2V5h3z" fill="var(--accent)"/><path d="M8 7h6v2h1v2h-1v1h2v4h-1v1H8zm2 2v2h3V9zm0 4v2h3v-2z" fill="var(--on)"/></svg>Bush Client</a><nav aria-label="Strona"><a href="#motywy">Motywy</a><a href="#skiny">Skiny</a><a href="#wyprobuj">Wypróbuj</a><a href="#fps">FPS Boost</a><a href="#pytania">Pytania</a></nav><a class="cta" href="#pobierz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v9h4l-6 6-6-6h4zM4 19h16v2H4z" fill="currentColor"/></svg>Pobierz</a></div></header>
+<nav class="depth" aria-label="Głębokość"><output aria-hidden="true">Y 64</output><a href="#start" style="--b:#3f9a55">Powierzchnia</a><a href="#wyprobuj" style="--b:#86604a">Ziemia</a><a href="#fps" style="--b:#7e8690">Kopalnia</a><a href="#konto" style="--b:#4d5060">Skarbiec</a><a href="#pobierz" style="--b:#25262c">Portal</a></nav>
+<main id="tresc">
+<section class="hero" id="start" data-cam="50,66.6,17,-0.05" data-tall="56,67.4,24,-0.02">
+  <div class="in"><h1>Twój świat czeka</h1>
+    <p class="lead">Bush Client to launcher Minecraft Java Edition. Wybierasz wersję, a on pobiera grę, Javę i mody.</p>
+    <a class="cta" data-dl href="#pobierz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v9h4l-6 6-6-6h4zM4 19h16v2H4z" fill="currentColor"/></svg>Pobierz na Windows</a>
+    <p class="meta">Za darmo. Wersja <span data-ver>2.7.0</span>, <span data-size>103 MB</span></p><p class="warn" data-warn hidden></p></div>
+  <aside class="hud" id="hud" aria-label="Zabawa w świecie"><div class="slots" role="group" aria-label="Narzędzie"><button data-tool="" aria-pressed="true" title="Kop (1)" aria-label="Kop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c6-2 12 1 16 7l-3 1c-2-3-4-5-6-6L4 20l-2-2L14 6C11 5 8 5 4 7z"/></svg></button></div>
+    <div class="slots"><button id="ach" title="Osiągnięcia" aria-label="Osiągnięcia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v3h4v4c0 3-2 4-5 4-1 2-2 3-3 3v2h4v2H6v-2h4v-2c-1 0-2-1-3-3-3 0-5-1-5-4V6h4zm0 5H4v2c0 1 1 2 2 2zm12 0v4c1 0 2-1 2-2V8z"/></svg><b id="achN">0</b></button><button id="snd" aria-pressed="true" title="Dźwięk" aria-label="Dźwięk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM15 8c2 2 2 6 0 8l1.500 1.500c3-3 3-8 0-11zM18 5c4 4 4 10 0 14l1.500 1.500c5-5 5-12 0-17z"/></svg></button><button id="redo" title="Odbuduj świat" aria-label="Odbuduj świat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8h-3a5 5 0 1 1-5-5v4l6-5.500L12 0z"/></svg></button></div></aside>
+</section>
+
+<section class="day" id="motywy" data-cam="50,69,30,-0.06" data-tall="57,65,30,-0.06">
+  <div class="in"><div class="pan"><div><h2>Ustaw swój klimat</h2><p class="lead">Siedem motywów launchera. Wybierz jeden, a zmieni się też ten świat.</p></div>
+    <div class="sw" role="group" aria-label="Motyw"><button data-n="latarnia" data-c="#19f28d" aria-pressed="true"><i style="--c:#19f28d"></i>Latarnia</button><button data-n="swit" data-c="#ff7a4d" aria-pressed="false"><i style="--c:#ff7a4d"></i>Świt</button><button data-n="wisnia" data-c="#ff6fae" aria-pressed="false"><i style="--c:#ff6fae"></i>Wiśniowy gaj</button><button data-n="tajga" data-c="#4aa3ff" aria-pressed="false"><i style="--c:#4aa3ff"></i>Tajga</button><button data-n="glebina" data-c="#35d6f2" aria-pressed="false"><i style="--c:#35d6f2"></i>Głębina</button><button data-n="nether" data-c="#ff8a2f" aria-pressed="false"><i style="--c:#ff8a2f"></i>Nether</button><button data-n="end" data-c="#d9a6ff" aria-pressed="false"><i style="--c:#d9a6ff"></i>End</button></div></div></div>
+</section>
+
+<section class="cavern right" id="skiny" data-cam="55.7,63.5,4.4,0" data-tall="53.6,63,7.4,0">
+  <div class="in"><div class="pan half" id="drop"><h2>Przymierz swój skin</h2><p class="lead">Wgraj plik PNG 64×64 i zobacz go na postaci. W launcherze ustawisz go potem na koncie Minecraft.</p>
+    <div class="pick skins" role="group" aria-label="Gotowe skiny"><button data-skin="skorka" aria-pressed="true">Krzak</button><button data-skin="skorka-gornik" aria-pressed="false">Górnik</button><button data-skin="skorka-wisnia" data-slim aria-pressed="false">Wiśnia</button><button data-skin="skorka-nether" aria-pressed="false">Strażnik Netheru</button></div>
+    <div class="row"><button class="cta" id="up">Wgraj skin</button><input type="file" id="skinf" accept="image/png" hidden aria-label="Plik skina"><label class="chk"><input type="checkbox" id="slim">Cienkie ręce (Alex)</label></div><p class="warn" id="skinE" role="alert" hidden></p>
+    <div class="pick"><button id="aWave">Pomachaj</button><button id="aJump">Skocz</button><button id="aTurn">Obróć</button></div><p class="note">Plik zostaje w Twojej przeglądarce, nigdzie go nie wysyłamy.</p></div></div>
+</section>
+
+<section class="try" id="wyprobuj" data-cam="48,51,24,0">
+  <div class="in"><div class="pan"><div class="top"><div><h2>Wypróbuj launcher tutaj</h2><p class="lead">To ten sam interfejs, który zobaczysz po instalacji. Klikaj, ile chcesz.</p></div></div>
+    <div class="pick" role="group" aria-label="Zakładka launchera"><button data-t="play" aria-pressed="true">Graj</button><button data-t="profiles" aria-pressed="false">Profile</button><button data-t="mods" aria-pressed="false">Mody</button><button data-t="fps" aria-pressed="false">FPS Boost</button><button data-t="servers" aria-pressed="false">Serwery</button><button data-t="skins" aria-pressed="false">Skiny</button><button data-t="stats" aria-pressed="false">Statystyki</button><button data-t="help" aria-pressed="false">Pomoc</button></div>
+    <div class="win"><img src="img/play.webp" width="1700" height="1062" alt="Ekran Graj w Bush Client" loading="lazy"><div class="go"><button class="cta">Uruchom pokaz</button><p>Nic się nie instaluje, wszystko działa w tej karcie.</p></div></div>
+    <p class="note">Konto, profile, serwery i mody w pokazie są przykładowe. Prawdziwe logowanie i uruchamianie gry działa po instalacji.</p></div></div>
+</section>
+
+<section class="cavern" id="fps" data-cam="48,36,22,0" data-tall="57,31.5,24,0">
+  <div class="in"><div class="pan half"><h2>Więcej klatek jednym kliknięciem</h2>
+    <p class="lead">FPS Boost tworzy osobny profil ze zgodnymi modami i gotową grafiką, od wersji 1.21.1 do najnowszej.</p>
+    <dl class="modes"><div data-m="boost"><dt>10<small>chunków</small></dt><dd><b>Bush FPS Boost</b>Wysoki FPS i nadal ładny świat.</dd></div><div data-m="extreme"><dt>6<small>chunków</small></dt><dd><b>Bush Extreme FPS</b>Najwięcej klatek do PvP i na słabszy komputer.</dd></div><div data-m="balanced"><dt>14<small>chunków</small></dt><dd><b>Bush Balanced</b>Dobra grafika do budowania i zwiedzania.</dd></div></dl>
+    <button class="cta" id="pc">Sprawdź mój komputer</button><p id="pcR" class="pcr" aria-live="polite" hidden></p>
+    <p class="lead">Zysk zależy od komputera. Test przed i po pokaże Twój wynik.</p></div></div>
+</section>
+
+<section class="facts" data-cam="48,27,24,0"><div class="in"><div class="pan"><h2>Reszta ekwipunku</h2><ul><li><b>Mody z Modrinth</b>Wyszukaj, zainstaluj, zaktualizuj. Wymagane biblioteki dodają się same.</li><li><b>Fabric, Forge, NeoForge i Quilt</b>Loader dopasowany do wersji gry.</li><li><b>Modpacki, tekstury i shadery</b>Ten sam katalog, ta sama instalacja.</li><li><b>Własne modpacki</b>Zapisz profil do pliku .mrpack i podziel się nim.</li><li><b>Kopie zapasowe</b>Zapisz cały profil albo same światy.</li><li><b>Status na Discordzie</b>Domyślnie wyłączony, włączasz go sam.</li><li><b>Pomoc po awarii</b>Launcher czyta log i mówi, co się stało.</li><li><b>Kilka kont</b>Przełączasz się bez ponownego logowania.</li><li><b>Po polsku i po angielsku</b>Język zmienisz w ustawieniach.</li></ul></div></div></section>
+
+<section class="how" id="nowosci" data-cam="48,22,24,0"><div class="in"><div class="pan"><div class="top"><h2>Ostatnio dodane</h2><button class="lnk" data-open="#zmiany">Wszystkie zmiany</button></div><div class="news"><!--nowe--><div><h3>Wersja 2.7.0</h3>
+<ul>
+<li>Nowe Centrum pomocy: wyszukiwarka z podpowiedziami, 12 kategorii i 10 poradników krok po kroku</li>
+<li>Diagnostyka, która sprawdza aktywny profil, pyta o objawy i podaje rozwiązanie</li>
+<li>Ulubione, ostatnio przeglądane, oceny odpowiedzi i kopiowanie instrukcji</li>
+</ul>
+</div><div><h3>Wersja 2.6.0</h3>
+<ul>
+<li>FPS Boost: zoptymalizowane wersje od 1.21.1 do najnowszej jednym kliknięciem</li>
+<li>Trzy tryby, ustawienia grafiki i aktualizacje modów z kopią zapasową</li>
+<li>Bush Performance: licznik FPS oraz test przed i po</li>
+</ul>
+</div><div><h3>Wersja 2.5.0</h3>
+<ul>
+<li>Własny instalator: wybór folderu, aktualizacja, naprawa i odinstalowanie</li>
+<li>Aktualizacja i naprawa nie ruszają kont, profili, światów ani ustawień</li>
+</ul>
+</div><!--/nowe--></div></div></div></section>
+
+<section class="cavern right" id="konto" data-cam="48,17.5,22,0" data-tall="39,12.5,25,0">
+  <div class="in"><div class="pan half"><h2>Twoje konto zostaje Twoje</h2>
+    <div class="safe"><div><h3>Hasło wpisujesz u Microsoftu</h3><p>Launcher nigdy go nie widzi.</p></div><div><h3>Sesje szyfruje Windows</h3><p>Odczytasz je tylko na swoim koncie Windows.</p></div><div><h3>Bez śledzenia</h3><p>Nie ma telemetrii, reklam ani naszego serwera.</p></div><div><h3>Światy są nietykalne</h3><p>Aktualizacja i naprawa nie usuwają profili, modów ani światów.</p></div></div></div></div>
+</section>
+
+<section class="how" id="instalacja" data-cam="48,13,24,0"><div class="in"><div class="pan"><h2>Od pobrania do gry</h2>
+  <ol class="steps"><li><h3>Uruchom instalator</h3><p>Wybierz folder. Nie potrzebujesz praw administratora.</p></li><li><h3>Zaloguj się</h3><p>Dokończ logowanie na stronie Microsoftu.</p></li><li><h3>Kliknij Graj</h3><p>Za pierwszym razem gra pobierze się sama.</p></li></ol>
+  <p class="smart"><b>Windows pokazuje ostrzeżenie?</b> Instalator nie ma jeszcze podpisu cyfrowego. Jeśli pobrałeś go z tej strony, wybierz „Więcej informacji”, a potem „Uruchom mimo to”.</p>
+  <h2 class="faqh" id="pytania">Pytania</h2><div class="faq"><details><summary>Czy launcher jest darmowy?</summary><p>Tak. Bush Client nic nie kosztuje i nie ma reklam. Sam Minecraft Java Edition kupujesz osobno u Microsoftu.</p></details><details><summary>Czy zagram bez kupionej gry?</summary><p>Nie. Launcher loguje tylko przez konto Microsoft, na którym jest Minecraft Java Edition.</p></details><details><summary>Jakie wersje Minecrafta działają?</summary><p>Wydania, snapshoty oraz stare wersje beta i alpha. FPS Boost obejmuje wersje od 1.21.1 do najnowszej.</p></details><details><summary>Mam już światy w zwykłym launcherze. Co z nimi?</summary><p>Zostają na miejscu. Możesz skopiować je do profilu w Bush Client, a oryginał się nie zmieni.</p></details><details><summary>Czy muszę instalować Javę?</summary><p>Nie. Launcher pobiera właściwą Javę do każdej wersji gry.</p></details><details><summary>Czy aktualizacja skasuje moje mody albo światy?</summary><p>Nie. Aktualizacja i naprawa wymieniają tylko pliki launchera. Konta, profile, światy i ustawienia zostają.</p></details><details><summary>Czy działa na Macu, Linuksie albo telefonie?</summary><p>Nie, na razie tylko na Windows 10 i 11 w wersji 64-bitowej.</p></details></div></div></div></section>
+
+<section class="end" id="pobierz" data-cam="48,8.6,20,0" data-tall="57,4.5,25,0">
+  <div class="in"><div class="pan half"><h2>Wejdź do gry</h2><a class="cta" data-dl href="#pobierz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v9h4l-6 6-6-6h4zM4 19h16v2H4z" fill="currentColor"/></svg>Pobierz Bush Client</a><p class="meta">Wersja <span data-ver>2.7.0</span>, <span data-size>103 MB</span></p><p class="warn" data-warn hidden></p>
+    <dl class="req"><div><dt>System</dt><dd>Windows 10 lub 11, 64-bit</dd></div><div><dt>Konto</dt><dd>Microsoft z Minecraft Java Edition</dd></div><div><dt>Miejsce</dt><dd>Około 320 MB, do tego gra i mody</dd></div><div><dt>Java</dt><dd>Launcher pobierze ją sam</dd></div><div id="sha" hidden><dt>SHA-256</dt><dd class="sha"></dd></div></dl></div></div>
+  <footer><div class="in"><p>Bush Client nie jest produktem Mojang ani Microsoft i nie jest przez nich zatwierdzony. Minecraft to znak towarowy Microsoft.</p><button data-open="#zmiany">Co nowego</button><button data-open="#prywatnosc">Prywatność</button><a data-repo="" href="#">GitHub</a><a data-repo="/issues" href="#">Zgłoś błąd</a></div></footer>
+</section>
+</main>
+<dialog id="zmiany" aria-label="Co nowego"><div class="dh"><h3>Co nowego</h3><button data-close>Zamknij</button></div><div class="md"><!--zmiany--><h2>2.7.0</h2>
+<ul>
+<li>Nowe Centrum pomocy: wyszukiwarka z podpowiedziami, 12 kategorii i 10 poradników krok po kroku</li>
+<li>Diagnostyka, która sprawdza aktywny profil, pyta o objawy i podaje rozwiązanie</li>
+<li>Ulubione, ostatnio przeglądane, oceny odpowiedzi i kopiowanie instrukcji</li>
+</ul>
+<h2>2.6.0</h2>
+<ul>
+<li>FPS Boost: zoptymalizowane wersje od 1.21.1 do najnowszej jednym kliknięciem</li>
+<li>Trzy tryby, ustawienia grafiki i aktualizacje modów z kopią zapasową</li>
+<li>Bush Performance: licznik FPS oraz test przed i po</li>
+</ul>
+<h2>2.5.0</h2>
+<ul>
+<li>Własny instalator: wybór folderu, aktualizacja, naprawa i odinstalowanie</li>
+<li>Aktualizacja i naprawa nie ruszają kont, profili, światów ani ustawień</li>
+</ul>
+<h2>2.4.1</h2>
+<ul>
+<li>Nowa zakładka Aktualności: grafiki, oznaczenia, wyszukiwarka i widok szczegółów</li>
+</ul>
+<h2>2.4.0</h2>
+<ul>
+<li>Ekran startowy, który układasz po swojemu</li>
+<li>Serwery ze statusem, pingiem i szybkim dołączaniem</li>
+<li>Wydajność: wykresy procesora i pamięci</li>
+<li>Statystyki, kopie i pliki, aktualności, pomoc</li>
+<li>Status na Discordzie, język angielski, galeria motywów</li>
+</ul>
+<h2>2.3.0</h2>
+<ul>
+<li>Zakładka Konta: karty kont, konto domyślne, status sesji i ponowne logowanie</li>
+<li>Sesje odnawiają się same, a tokeny są szyfrowane przez Windows</li>
+<li>Aktualizacje Bush Client prosto z launchera</li>
+<li>Centrum powiadomień z ustawieniami</li>
+<li>Po awarii gry launcher podpowiada przyczynę i naprawę</li>
+<li>Czyszczenie danych i polityka prywatności</li>
+</ul>
+<h2>2.2.0</h2>
+<ul>
+<li>Mody, modpacki, resource packi i shadery z Modrinth</li>
+<li>Automatyczne zależności, wykrywanie konfliktów i aktualizacje dodatków</li>
+<li>Własne modpacki w formacie .mrpack</li>
+</ul>
+<h2>2.1.0</h2>
+<ul>
+<li>Osobne profile gry z własnymi modami, światami i ustawieniami</li>
+<li>Fabric, Forge, NeoForge i Quilt</li>
+<li>Kopie zapasowe oraz import i eksport profili</li>
+</ul>
+<h2>2.0.0</h2>
+<ul>
+<li>Nowy wygląd, motywy, własne tła i skiny z podglądem 3D</li>
+</ul>
+<!--/zmiany--></div></dialog>
+<dialog id="prywatnosc" aria-label="Prywatność"><div class="dh"><h3>Prywatność</h3><button data-close>Zamknij</button></div><div class="md"><!--prywatnosc--><h2>Najkrócej</h2>
+<p>Bush Client nie ma telemetrii, reklam ani własnego serwera. Nie wysyła nikomu informacji o tym, w co i kiedy grasz.</p>
+<h2>Co jest zapisane na Twoim komputerze</h2>
+<ul>
+<li><strong>Konta:</strong> nick, UUID, skin i tokeny sesji. Tokeny szyfruje system Windows. Hasła launcher nigdy nie widzi, bo wpisujesz je na stronie Microsoftu.</li>
+<li><strong>Profile gry:</strong> mody, światy, ustawienia i kopie zapasowe.</li>
+<li><strong>Wygląd i historia:</strong> motywy, skiny, zapisane i odwiedzone serwery, historia uruchomień, statystyki i powiadomienia.</li>
+<li><strong>Dziennik i raporty błędów:</strong> zapis działania launchera z ostatnich dni.</li>
+</ul>
+<h2>Z czym łączy się launcher</h2>
+<ul>
+<li><strong>Microsoft, Xbox i Mojang:</strong> logowanie, pliki gry i zmiana skina.</li>
+<li><strong>Fabric, Quilt, Forge, NeoForge:</strong> loadery modów. Biblioteki mogą też pochodzić z Maven Central.</li>
+<li><strong>Adoptium:</strong> Java potrzebna do gry.</li>
+<li><strong>Modrinth:</strong> wyszukiwanie i pobieranie dodatków. Żeby rozpoznać mody w profilu, launcher wysyła ich sumy kontrolne, a nie same pliki.</li>
+<li><strong>GitHub:</strong> aktualizacje launchera i galeria motywów.</li>
+<li><strong>Mojang i Modrinth:</strong> aktualności.</li>
+<li><strong>Serwery Minecraft z Twojej listy:</strong> launcher pyta je o status, więc widzą Twój adres IP.</li>
+<li><strong>Discord:</strong> tylko gdy włączysz status. Aplikacja Discord na Twoim komputerze dostaje wersję gry, nazwę profilu i czas gry.</li>
+</ul>
+<p>Każda z tych usług widzi Twój adres IP, tak jak przy wejściu na stronę w przeglądarce, i ma własną politykę prywatności.</p>
+<h2>Raporty błędów</h2>
+<p>Raport powstaje na Twoim komputerze i sam się nigdzie nie wysyła. Zawiera wersję systemu i launchera, model procesora, ilość pamięci, listę modów, ustawienia profilu i ostatnie wpisy gry. Tokeny, adresy e-mail i nazwa użytkownika Windows są z niego usuwane. W logach gry może zostać Twój nick i adres serwera, dlatego przejrzyj raport, zanim go komuś wyślesz.</p>
+<h2>Jak usunąć dane</h2>
+<ul>
+<li><strong>Konto:</strong> Konta, menu przy koncie, Usuń z launchera.</li>
+<li><strong>Wszystko:</strong> Ustawienia, Prywatność, Usuń dane.</li>
+<li><strong>Dostęp po stronie Microsoftu:</strong> cofniesz go na account.live.com/consent/Manage.</li>
+</ul>
+<!--/prywatnosc--></div></dialog>
+<dialog id="achD" aria-label="Osiągnięcia"><div class="dh"><h3>Osiągnięcia</h3><button data-close>Zamknij</button></div><ul class="achl" id="achL"></ul></dialog>
+<p id="dug" aria-live="polite"></p>
+<div id="toast" role="status"></div>
+<script src="world.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+{
+ "themes": [
+  {
+   "id": "g0",
+   "name": "Ametyst",
+   "mode": "dark",
+   "accent": "#b388ff",
+   "accent2": "#ff7ad9",
+   "scene": "end",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 18,
+   "card": "glass",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g1",
+   "name": "Miedź",
+   "mode": "dark",
+   "accent": "#e08a5b",
+   "accent2": "#4fb39a",
+   "scene": "dawn",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 12,
+   "card": "solid",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g2",
+   "name": "Bambus",
+   "mode": "light",
+   "accent": "#3f8f3a",
+   "accent2": "#c9b458",
+   "scene": "dawn",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 14,
+   "card": "glass",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g3",
+   "name": "Mroczna głębia",
+   "mode": "dark",
+   "accent": "#2fe0c0",
+   "accent2": "#0d5c75",
+   "scene": "ocean",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 20,
+   "card": "glass",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g4",
+   "name": "Redstone",
+   "mode": "dark",
+   "accent": "#ff4136",
+   "accent2": "#7a1f1f",
+   "scene": "nether",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 4,
+   "card": "solid",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g5",
+   "name": "Lodowiec",
+   "mode": "light",
+   "accent": "#0f7fb8",
+   "accent2": "#8fd3ee",
+   "scene": "snow",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 22,
+   "card": "outline",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g6",
+   "name": "Złoty las",
+   "mode": "light",
+   "accent": "#a86200",
+   "accent2": "#e2b33c",
+   "scene": "dawn",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 16,
+   "card": "glass",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g7",
+   "name": "Zakwit",
+   "mode": "dark",
+   "accent": "#ff8fc0",
+   "accent2": "#7fd0ff",
+   "scene": "cherry",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 20,
+   "card": "glass",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g8",
+   "name": "Obsydian",
+   "mode": "dark",
+   "accent": "#9aa4b2",
+   "accent2": "#5b6bd6",
+   "scene": "end",
+   "dim": 46,
+   "intensity": 70,
+   "radius": 8,
+   "card": "solid",
+   "fx": {
+    "blur": true,
+    "shadow": true,
+    "glow": true,
+    "border": true,
+    "motes": true,
+    "icons": true
+   }
+  },
+  {
+   "id": "g9",
+   "name": "Latarnia bez efektów",
+   "mode": "dark",
+   "accent": "#19f28d",
+   "accent2": "#14b8c4",
+   "scene": "photo",
+   "dim": 46,
+   "intensity": 0,
+   "radius": 10,
+   "card": "solid",
+   "fx": {
+    "blur": false,
+    "shadow": false,
+    "glow": false,
+    "border": false,
+    "motes": false,
+    "icons": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+package org.lwjgl.sdl; public class SDLMouse { public static boolean SDL_GetWindowRelativeMouseMode(long w){return false;} public static boolean SDL_SetWindowRelativeMouseMode(long w,boolean b){return true;} }

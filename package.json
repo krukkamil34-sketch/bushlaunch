@@ -1,44 +1,82 @@
 {
   "name": "bushlauncher",
-  "productName": "BushLauncher",
-  "version": "1.0.0",
-  "description": "BushLauncher – launcher Minecraft Java Edition (wszystkie wersje)",
-  "main": "main.js",
-  "author": "BUSHSTAR.PL",
+  "productName": "Bush Client",
+  "version": "3.3.0",
+  "description": "Bush Client – launcher Minecraft Java Edition (wszystkie wersje)",
+  "main": "boot.js",
+  "author": "Bush Client Team",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win --x64 --publish never"
+    "dist": "node scripts/build-setup.js",
+    "site": "node scripts/build-site.js",
+    "portable": "electron-builder --win portable --x64 --publish never",
+    "test": "node test/engine.test.js && node test/setup.test.js && node test/fps.test.js && node test/ingame.test.js"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.1.0",
-    "@fontsource/jetbrains-mono": "^5.1.0",
-    "@fontsource/outfit": "^5.1.0",
-    "extract-zip": "^2.0.1",
-    "minecraft-launcher-core": "^3.18.2",
-    "msmc": "^5.0.5"
+    "electron-updater": "^6.8.11",
+    "smol-toml": "^1.9.1",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
   },
   "devDependencies": {
-    "electron": "^33.2.0",
-    "electron-builder": "^25.1.8"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
   },
   "build": {
     "appId": "pl.bushstar.bushlauncher",
-    "productName": "BushLauncher",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "config.json", "src/**/*", "assets/**/*", "package.json"],
+    "productName": "Bush Client",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "boot.js",
+      "setup/**/*",
+      "!assets/splash.bmp",
+      "main.js",
+      "engine/**/*",
+      "preload.js",
+      "config.json",
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "CHANGELOG.md",
+      "PRYWATNOSC.md",
+      "CHANGELOG.en.md",
+      "PRYWATNOSC.en.md",
+      "lang/**/*",
+      "themes/**/*"
+    ],
     "win": {
       "icon": "assets/icon.png",
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "artifactName": "BushLauncher-Setup-${version}.exe"
+    "portable": {
+      "artifactName": "BushClient-${version}-portable.exe"
     },
-    "portable": { "artifactName": "BushLauncher-${version}-portable.exe" }
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "krukkamil34-sketch",
+        "repo": "bushlaunch"
+      }
+    ],
+    "copyright": "Copyright © 2026 Bush Client Team",
+    "electronLanguages": [
+      "pl",
+      "en-US",
+      "en-GB"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krukkamil34-sketch/bushlaunch.git"
   }
 }
