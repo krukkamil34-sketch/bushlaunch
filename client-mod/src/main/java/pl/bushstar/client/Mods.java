@@ -285,6 +285,23 @@ public final class Mods {
     }
     public static final Zoom zoom = reg(new Zoom());
 
+    /** Kamera obraca się wokół postaci, a postać dalej patrzy tam, gdzie patrzyła. Serwer dostaje jej prawdziwy kierunek. */
+    public static final class Freelook extends Module {
+        final Setting.Mode how = mode("how", "Działanie klawisza", "Key behavior", 0, "Przytrzymaj|Przełącz", "Hold|Toggle"); final Setting.Bool invert = bool("invert", "Odwróć górę i dół", "Invert up and down", false);
+        private boolean held; private float yaw, pitch; private net.minecraft.client.option.Perspective was;
+        Freelook() { super(Cat.VISUAL, "freelook", "eye", "Freelook", "Freelook", "Rozglądasz się wokół postaci bez obracania jej. Niektóre serwery tego zabraniają – sprawdź regulamin.", "Look around without turning your character. Some servers forbid it – check the rules."); on(); bind(342); }
+        protected void pressed(boolean d) { if (!active()) return; if (how.v == 1) { if (d) { if (held) stop(); else start(); } } else if (d) start(); else stop(); }
+        protected void disabled() { stop(); }
+        protected void tick() { if (held && (mc().player == null || how.v == 0 && mc().currentScreen != null)) stop(); }
+        private void start() { var p = mc().player; if (held || p == null) return; yaw = p.getYaw(); pitch = p.getPitch(); was = mc().options.getPerspective(); held = true; var v = was; while (v.isFirstPerson() || v.isFrontView()) v = v.next(); mc().options.setPerspective(v); }
+        private void stop() { if (!held) return; held = false; mc().options.setPerspective(was); }
+        /** Ruch myszy zamiast do postaci trafia do kamery. */
+        public double x(double v) { if (!held) return v; yaw += (float) v * .15f; return 0; }
+        public double y(double v) { if (!held) return v; pitch = Math.max(-90, Math.min(90, pitch + (float) (invert.v ? -v : v) * .15f)); return 0; }
+        public float yaw(float v) { return held ? yaw : v; } public float pitch(float v) { return held ? pitch : v; }
+    }
+    public static final Freelook freelook = reg(new Freelook());
+
     public static final class Bright extends Module {
         public final Setting.Num power = num("power", "Jasność", "Brightness", 100, 10, 100, 5, "%");
         Bright() { super(Cat.VISUAL, "fullbright", "sun", "Fullbright", "Fullbright", "Rozjaśnia ciemne miejsca. Niektóre serwery tego zabraniają – sprawdź regulamin.", "Brightens dark areas. Some servers forbid it – check the rules."); }
@@ -514,7 +531,7 @@ public final class Mods {
             {"Przetrwanie", "Survival", "pickaxe", "Współrzędne, znaczniki, zbroja i zegar", "Coordinates, waypoints, armor and clock", "fps coords direction armor clock waypoints itemcounter zoom inventory potions"},
             {"Wydajność", "Performance", "zap", "Optymalizator i panel wydajności", "Optimizer and performance panel", "perfhud optimizer dynamicfps particles animations memory zoom"},
             {"Nagrywanie", "Recording", "video", "Czysty ekran i rozmycie ruchu", "Clean screen and motion blur", "motionblur zoom itemphysics"}};
-        private static final Set<String> KEEP = Set.of("hudeditor", "mainmenu", "quickplay", "shortcuts", "cosmetics", "cape", "profiles", "presets", "theme", "dynamicfps");
+        private static final Set<String> KEEP = Set.of("hudeditor", "mainmenu", "quickplay", "shortcuts", "cosmetics", "cape", "profiles", "presets", "theme", "freelook", "dynamicfps");
         Presets() { super(Cat.CUSTOM, "presets", "sliders-horizontal", "Zestawy modułów", "Module Presets", "Gotowe zestawy: PvP, Przetrwanie, Wydajność i Nagrywanie.", "Ready sets: PvP, Survival, Performance and Recording."); on(); for (String[] s : SETS) action(s[1], "Włącz: " + s[0], "Apply: " + s[1], () -> use(s)); }
         public static void use(String[] s) { Set<String> want = new HashSet<>(Arrays.asList(s[5].split(" "))); for (Module m : ALL) if (!KEEP.contains(m.id) || want.contains(m.id)) m.set(want.contains(m.id)); Config.save(); Toast.show(L.t("Zestaw", "Preset"), L.t(s[0], s[1])); }
     }

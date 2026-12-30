@@ -1,3 +1,12 @@
+## 3.3.0
+- Menu główne i ekran ładowania Bush Client na każdej wersji gry, nie tylko na 1.21.4
+- Naprawione: menu główne potrafiło zniknąć aż do ponownego uruchomienia gry
+- Freelook: przytrzymaj lewy Alt i rozejrzyj się wokół postaci
+- FPS Boost instaluje się sam z każdą pobraną wersją, razem z ustawieniami grafiki
+- Mody FPS Boost aktualizują się raz na dobę przy starcie gry, a przed zmianą powstaje kopia
+- W Minecrafcie do 1.12.2 działają teraz też współrzędne, kompas, zoom, Fullbright i stały sprint
+- Menu główne pokazuje, że jest nowa wersja Bush Client
+
 ## 3.2.0
 - Bush Client w grze jest wbudowany w launcher: nic nie trafia do folderu modów
 - Po zamknięciu okna launcher działa dalej w tle. Ikona obok zegara otwiera go, uruchamia grę i całkiem zamyka

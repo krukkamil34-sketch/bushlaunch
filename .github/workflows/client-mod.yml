@@ -36,6 +36,15 @@ jobs:
           - { v: 1.20.1, l: vanilla }
           - { v: 1.21.8, l: fabric }
           - { v: latest, l: vanilla }
+          - { v: 1.7.10, l: vanilla }
+          - { v: 1.14.4, l: vanilla }
+          - { v: 1.18.2, l: vanilla }
+          - { v: 1.21.1, l: fabric }
+          - { v: 1.21.11, l: vanilla }
+          - { v: 1.8.9, l: forge }
+          - { v: 1.12.2, l: forge }
+          - { v: 1.20.1, l: forge }
+          - { v: 1.21.1, l: neoforge }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

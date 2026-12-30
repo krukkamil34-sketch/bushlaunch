@@ -8,6 +8,6 @@ Klient działający wewnątrz gry. Launcher trzyma gotowy plik `assets/bush-clie
 - Błąd jednego modułu wyłącza tylko ten moduł. Powód widać w Ustawieniach klienta i w logu gry pod `[BushClient]`.
 
 ## Budowanie
-`gradle build` (Gradle 8.14, Java 21). Pobiera Minecrafta i Fabric, więc wymaga internetu. Wynik: `build/libs/bush-client-w-grze-1.0.0.jar` – skopiuj go jako `assets/bush-client-mod.jar`.
+`gradle build` (Gradle 8.14, Java 21). Pobiera Minecrafta i Fabric, więc wymaga internetu. Wynik: `build/libs/bush-client-w-grze-1.2.0.jar` – skopiuj go jako `assets/bush-client-mod.jar`.
 
 `bake.py` tworzy czcionki, ikony i logo w `src/main/resources/assets/bushclient`; jest potrzebny tylko przy zmianie grafik.

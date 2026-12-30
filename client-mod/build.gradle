@@ -1,6 +1,6 @@
 // Zwykły projekt Fabric Loom: ./gradlew build tworzy mod, ./gradlew runClient uruchamia z nim grę
 plugins { id 'fabric-loom' version '1.10-SNAPSHOT' }
-version = '1.0.0'
+version = '1.2.0'
 group = 'pl.bushstar'
 base { archivesName = 'bush-client-w-grze' }
 dependencies {

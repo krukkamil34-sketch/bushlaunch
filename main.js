@@ -13,6 +13,7 @@ const { Discord } = require('./engine/discord');
 const { News } = require('./engine/news');
 const Fps = require('./engine/fps');
 const Ingame = require('./engine/ingame');
+const { Auto, can: canAuto } = require('./engine/auto');
 const { Meter, agent } = require('./engine/fpsmeter');
 const { net, json, hashFile, Cancelled } = require('./engine/net');
 const I = require('./engine/install');
@@ -42,6 +43,8 @@ const DEFAULTS = {
   packBackup: true,
   defRam: 0,
   closeOnLaunch: false,
+  autoBoost: true, // nowe profile dostają mody i ustawienia FPS Boost
+  autoMods: true,
   background: true, // zamknięcie okna zostawia launcher w zasobniku
   javaPath: '',
   gameDir: path.join(ROOT, 'minecraft'),
@@ -165,7 +168,7 @@ ipcMain.handle('file:save', async (_e, name, text) => {
   return true;
 });
 ipcMain.handle('settings:set', (_e, patch) => {
-  for (const k of ['closeOnLaunch', 'background', 'gameDir', 'activeProfile', 'defaultProfile', 'autoUpdate', 'lang', 'workers', 'discord', 'discordId', 'syncServers', 'packBackup', 'defRam', 'fpsAll']) if (k in patch) settings[k] = patch[k];
+  for (const k of ['closeOnLaunch', 'background', 'gameDir', 'activeProfile', 'defaultProfile', 'autoUpdate', 'lang', 'workers', 'discord', 'discordId', 'syncServers', 'packBackup', 'defRam', 'fpsAll', 'autoBoost', 'autoMods']) if (k in patch) settings[k] = patch[k];
   applySettings(patch); save();
   return publicSettings();
 });
@@ -203,9 +206,9 @@ ipcMain.handle('job:cancel', () => { if (job) job.abort(); });
 
 ipcMain.handle('profiles:list', state);
 ipcMain.handle('profiles:defaults', (_e, loader) => launchDefaults(loader));
-ipcMain.handle('profiles:create', safe(async (d) => { const p = profiles.create({ ...d, dir: '', java: '', pack: null, ...(settings.defRam && !d.ramMax ? { ramMax: settings.defRam } : {}) }); settings.activeProfile = p.id; save(); return { id: p.id, ...(await state()) }; }));
-const EDIT = ['name', 'desc', 'icon', 'iconImg', 'scene', 'bgImg', 'version', 'loader', 'loaderVersion', 'skin', 'fav', 'ramMin', 'ramMax', 'java', 'width', 'height', 'fullscreen', 'jvm', 'args', 'dir', 'own', 'client'];
-ipcMain.handle('profiles:update', safe(async (id, patch) => { const d = {}; for (const k of EDIT) if (k in patch) d[k] = patch[k]; if ('dir' in d || 'version' in d || 'loader' in d) free(id); if ('client' in d) free(id);
+ipcMain.handle('profiles:create', safe(async (d) => { const p = profiles.create({ ...d, auto: d.auto === undefined ? settings.autoBoost && !d.own && canAuto({ loader: d.loader || 'vanilla' }) : !!d.auto, tuned: false, dir: '', java: '', pack: null, ...(settings.defRam && !d.ramMax ? { ramMax: settings.defRam } : {}) }); settings.activeProfile = p.id; save(); return { id: p.id, ...(await state()) }; }));
+const EDIT = ['name', 'desc', 'icon', 'iconImg', 'scene', 'bgImg', 'version', 'loader', 'loaderVersion', 'skin', 'fav', 'ramMin', 'ramMax', 'java', 'width', 'height', 'fullscreen', 'jvm', 'args', 'dir', 'own', 'client', 'auto'];
+ipcMain.handle('profiles:update', safe(async (id, patch) => { const d = {}; for (const k of EDIT) if (k in patch) d[k] = patch[k]; if ('dir' in d || 'version' in d || 'loader' in d) free(id); if ('client' in d || 'auto' in d) free(id); if (d.auto || 'version' in d || 'loader' in d) d.tried = 0;
   const p = profiles.update(id, d); if ('dir' in d) profiles.prepare(p); return state(); }));
 ipcMain.handle('profiles:reset', safe(async (id) => { profiles.reset(id); return state(); }));
 ipcMain.handle('profiles:remove', safe(async (id) => { free(id); const dir = profiles.remove(id); if (fs.existsSync(dir)) await shell.trashItem(dir); return state(); }));
@@ -270,6 +273,7 @@ async function ensure(spec, ctx, deep, javaExe) {
   return { id: await Loaders.install(HOME(), spec, exe, ctx, deep), exe, need };
 }
 const label = (s) => `Minecraft ${s.version}${s.loader && s.loader !== 'vanilla' ? `, ${Loaders.NAMES[s.loader]}` : ''}`;
+ipcMain.handle('profiles:install', safe(async (id) => { free(id); const done = await work(profiles.get(id).name, async (c) => { const r = await auto.run(id, c, { force: true }), p = profiles.get(id), s = { version: p.version, loader: p.loader, loaderVersion: p.loaderVersion }; await ensure(s, c); if (s.loaderVersion !== p.loaderVersion) profiles.update(id, { loaderVersion: s.loaderVersion }); return r; }); return { done, installed: await I.installed(HOME()), ...(await state()) }; }));
 ipcMain.handle('versions:install', safe(async (spec, deep) => { const s = { version: String(spec.version), loader: spec.loader || 'vanilla', loaderVersion: spec.loaderVersion || '' }; await work(label(s), (c) => ensure(s, c, !!deep)); return { installed: await I.installed(HOME()) }; }));
 ipcMain.handle('versions:verify', safe(async (id) => work(`Sprawdzanie ${id}`, (c) => I.verify(HOME(), id, c), true)));
 ipcMain.handle('versions:remove', safe(async (id) => {
@@ -349,12 +353,15 @@ ipcMain.handle('packs:install', safe(async ({ project, version, profile, name, i
   try { return { id: await fromPack(f, profile, { project, version, number: v.name, name, icon: img, url: icon }), ...(await state()) }; } finally { fs.promises.rm(f, { force: true }).catch(() => {}); }
 }));
 
+/* Twarz skina jako 64 kolory: klient rysuje ją w menu głównym na każdej wersji gry */
+function face() { try { const a = accounts.active(), img = a && a.skin && nativeImage.createFromDataURL(a.skin); if (!img || img.isEmpty()) return ''; const { width: w } = img.getSize(), b = img.toBitmap(), at = (x, y) => (y * w + x) * 4; if (w !== 64) return ''; let s = ''; for (let y = 8; y < 16; y++) for (let x = 8; x < 16; x++) { const h = at(x + 32, y), i = b[h + 3] > 128 ? h : at(x, y); s += [b[i + 2], b[i + 1], b[i]].map((v) => v.toString(16).padStart(2, '0')).join(''); } return s; } catch (e) { log.error('twarz skina', e); return ''; } }
+
 // ---------- start gry ----------
 let child = null, last = null, meter = null; // last: dane do raportu o ostatniej awarii
 ipcMain.handle('game:launch', safe(async (id, server) => {
   if (server) Srv.parse(server);
   if (running) throw new Error('Gra jest już uruchomiona.');
-  const p = profiles.get(id); if (!p.version) throw new Error('Wybierz wersję gry w ustawieniach profilu.');
+  let p = profiles.get(id); if (!p.version) throw new Error('Wybierz wersję gry w ustawieniach profilu.');
   running = id;
   try {
     await work(p.name, async (c) => {
@@ -362,6 +369,7 @@ ipcMain.handle('game:launch', safe(async (id, server) => {
       const auth = await session();
       if (c.signal.aborted) throw new Cancelled();
       if (p.java) { const j = await I.inspectJava(p.java); if (!j) throw new Error('Wskazany plik nie jest działającą Javą. Zmień go w ustawieniach profilu.'); }
+      const done = await auto.run(id, c, { update: settings.autoMods }); p = profiles.get(id); if (done) send('boost:done', { id, name: p.name, ...done });
       const spec = { version: p.version, loader: p.loader, loaderVersion: p.loaderVersion }, e = await ensure(spec, c, false, p.java);
       if (spec.loaderVersion !== p.loaderVersion) profiles.update(id, { loaderVersion: spec.loaderVersion });
       if (p.java) { const j = await I.inspectJava(p.java); if (!I.javaFits(j.major, e.need, p.loader)) throw new Error(`Ta wersja gry potrzebuje Javy ${I.mapJava(e.need)}, a wybrana to Java ${j.major}. Ustaw Javę na automatyczną.`); }
@@ -369,7 +377,7 @@ ipcMain.handle('game:launch', safe(async (id, server) => {
       const base = server && (await I.readJson(I.paths(HOME(), p.version).json)), extra = server ? Srv.joinArgs(server, base && base.releaseTime) : []; if (c.signal.aborted) throw new Cancelled();
       const played = { version: p.version, loader: p.loader, type: 'release', profile: p.name, profileId: id, start: Date.now(), end: 0, code: null }; let killed = false;
       meter = p.fps || settings.fpsAll ? new Meter((d) => send('fps', { ...d, id })) : null; let jvmExtra = []; if (meter) try { jvmExtra = [agent(ROOT)]; } catch (x) { log.error('licznik FPS', x); }
-      if (p.client) try { if (Ingame.supports(p)) jvmExtra.push(await Ingame.full(ROOT)); else { const at = I.paths(HOME(), p.version); jvmExtra.push(await Ingame.agent(ROOT, p, profiles.dir(p), base || (await I.readJson(at.json)), path.join(at.dir, 'client_mappings.txt'), lang(), c.signal)); } } catch (x) { if (x.cancelled) throw x; log.error('Bush Client w grze', x); }
+      const fresh = ['available', 'ready'].includes(updater.s.state) ? updater.s.latest : ''; if (p.client) try { if (Ingame.supports(p)) jvmExtra.push(...(await Ingame.full(ROOT, fresh))); else { const at = I.paths(HOME(), p.version); jvmExtra.push(await Ingame.agent(ROOT, p, profiles.dir(p), base || (await I.readJson(at.json)), path.join(at.dir, 'client_mappings.txt'), lang(), c.signal, { user: auth.name, face: face(), update: fresh })); } } catch (x) { if (x.cancelled) throw x; log.error('Bush Client w grze', x); }
       if (c.signal.aborted) throw new Cancelled();
       child = await Game.start(HOME(), e.id, { ...p, extra, meter, jvmExtra }, auth, profiles.dir(p), e.exe, async (code, out) => {
         running = false; child = null; presence(); const end = Date.now(), h = readData('history') || [], row = h.find((x) => x.start === played.start); if (row) { row.end = end; row.code = killed ? 0 : code; writeData('history', h); }
@@ -456,28 +464,30 @@ ipcMain.handle('update:install', () => { if (running) return false; quitting = t
 ipcMain.handle('ingame:create', safe(async () => {
   const id = await work(`Bush Client ${Ingame.VERSION}`, async (c) => {
     const spec = { version: Ingame.VERSION, loader: 'fabric', loaderVersion: await Loaders.pick('fabric', Ingame.VERSION, c.signal) }; await ensure(spec, c); if (c.signal.aborted) throw new Cancelled();
-    const p = profiles.create({ name: `Bush Client ${Ingame.VERSION}`, desc: 'Własny klient z menu pod prawym Shiftem', icon: 'gem', scene: 'end', client: true, ...spec }); return p.id;
+    const p = profiles.create({ name: `Bush Client ${Ingame.VERSION}`, desc: 'Własny klient z menu pod prawym Shiftem', icon: 'gem', scene: 'end', client: true, auto: settings.autoBoost, ...spec }); return p.id;
   }); settings.activeProfile = id; save(); return { id, ...(await state()) };
 }));
 
 // ---------- Bush FPS Boost ----------
-const boost = new Fps.Boost(content, profiles), RAM = { boost: 4096, extreme: 4096, balanced: 6144 };
+const auto = new Auto({ profiles, backups, boost: new Fps.Boost(content, profiles), build: (p, c, off) => fpsBuild(p, c, off), data: (v) => dataOf(v), log });
+const boost = auto.boost, RAM = { boost: 4096, extreme: 4096, balanced: 6144 };
 const fpsOf = (id) => { const p = profiles.get(id); if (!p.fps) throw new Error('To nie jest profil FPS Boost.'); return p; };
 const releases = async () => { const m = await I.getManifest(HOME()); return { latest: m.latest.release, list: m.versions.filter(Fps.supported).map((v) => ({ id: v.id, releaseTime: v.releaseTime })) }; };
 const dataOf = (v) => Fps.dataVersion(I.paths(HOME(), v).jar);
 /* Gra i loader, potem zgodny zestaw modów. Folder profilu zmienia się dopiero na końcu. */
 async function fpsBuild(p, c, off = []) {
   const spec = { version: p.version, loader: 'fabric', loaderVersion: await Loaders.pick('fabric', p.version, c.signal) }; await ensure(spec, c); const q = { ...p, loader: 'fabric', loaderVersion: spec.loaderVersion }, r = await boost.solve(q, c, { off });
-  if (!r.items.length) throw new Error(`Dla Minecrafta ${p.version} nie ma jeszcze żadnych modów optymalizacyjnych. Spróbuj za kilka dni albo wybierz starszą wersję.`); if (c.signal.aborted) throw new Cancelled(); return { spec, fps: { ...(await boost.apply(q, r)), off } };
+  if (!r.items.length) throw new Error(`Dla Minecrafta ${p.version} nie ma jeszcze żadnych modów optymalizacyjnych. Spróbuj za kilka dni albo wybierz starszą wersję.`); if (c.signal.aborted) throw new Cancelled(); return { spec, fps: { ...(await boost.apply(q, r)), off, version: p.version, checked: Date.now() } };
 }
 ipcMain.handle('fps:info', safe(async () => { const [v, mods] = await Promise.all([releases(), Fps.catalog()]); return { ...v, mods }; }));
 ipcMain.handle('fps:create', safe(async (version, mode, latest) => {
   const M = Fps.MODES[mode]; if (!M) throw new Error('Nieznany tryb.'); const v = await releases(); if (latest) version = v.latest; if (!v.list.some((x) => x.id === version)) throw new Error('Tej wersji nie ma na liście FPS Boost.');
   const id = await work(`${M.name}, Minecraft ${version}`, async (c) => {
     const p = profiles.create({ name: `${latest ? tr('Najnowsza') : version} – ${M.name}`, desc: 'Mody i ustawienia dobrane pod wysoki FPS', version, loader: 'fabric', icon: M.icon, scene: M.scene, ramMax: Math.max(2048, Math.min(RAM[mode], Math.floor(TOTAL / 2 / 512) * 512)) });
-    try { const { spec, fps } = await fpsBuild(p, c); await Fps.setOptions(profiles.dir(p), version, M.o, await dataOf(version)); profiles.update(p.id, { loaderVersion: spec.loaderVersion, fps: { ...fps, mode, latest: !!latest } }); return p.id; } catch (e) { profiles.list = profiles.list.filter((x) => x.id !== p.id); profiles.save(); await fs.promises.rm(path.join(ROOT, 'instances', p.id), { recursive: true, force: true }).catch(() => {}); throw e; }
+    try { const { spec, fps } = await fpsBuild(p, c); await Fps.setOptions(profiles.dir(p), version, M.o, await dataOf(version)); profiles.update(p.id, { loaderVersion: spec.loaderVersion, auto: true, tuned: true, fps: { ...fps, mode, latest: !!latest } }); return p.id; } catch (e) { profiles.list = profiles.list.filter((x) => x.id !== p.id); profiles.save(); await fs.promises.rm(path.join(ROOT, 'instances', p.id), { recursive: true, force: true }).catch(() => {}); throw e; }
   }); settings.activeProfile = id; save(); return { id, ...(await state()) };
 }));
+ipcMain.handle('fps:autoAll', safe(async () => { if (running) throw new Error('Zamknij grę i spróbuj ponownie.'); let n = 0; for (const p of profiles.list) if (!p.auto && canAuto(p)) { profiles.update(p.id, { auto: true, tried: 0 }); n++; } return { count: n, ...(await state()) }; }));
 ipcMain.handle('fps:options', safe(async (id) => { const p = fpsOf(id); return { options: await Fps.getOptions(profiles.dir(p)) }; }));
 ipcMain.handle('fps:setOptions', safe(async (id, o) => { free(id); const p = fpsOf(id); await Fps.setOptions(profiles.dir(p), p.version, o, await dataOf(p.version)); return { options: await Fps.getOptions(profiles.dir(p)) }; }));
 ipcMain.handle('fps:mode', safe(async (id, mode) => { free(id); const p = fpsOf(id), M = Fps.MODES[mode]; if (!M) throw new Error('Nieznany tryb.'); await Fps.setOptions(profiles.dir(p), p.version, M.o, await dataOf(p.version)); const was = Fps.MODES[p.fps.mode].name; profiles.update(id, { fps: { ...p.fps, mode }, name: p.name.endsWith(was) ? p.name.replace(was, M.name) : p.name, icon: p.icon === Fps.MODES[p.fps.mode].icon ? M.icon : p.icon, scene: p.scene === Fps.MODES[p.fps.mode].scene ? M.scene : p.scene }); return { options: await Fps.getOptions(profiles.dir(p)), ...(await state()) }; }));

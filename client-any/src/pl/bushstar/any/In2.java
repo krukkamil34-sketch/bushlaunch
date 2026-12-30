@@ -15,8 +15,9 @@ public final class In2 implements In.Api {
     /** Każde zdarzenie przechodzi najpierw przez nas, a gra dostaje tylko te, które są dla niej. Dzięki temu nie gubi się nawet bardzo krótkie naciśnięcie. */
     public void start() {
         put("bush.any.kb", () -> { if (inside) return null; if (pk) { pk = false; return 1; } return keys(); });
-        put("bush.any.ms", () -> { if (inside) return null; if (pm) { pm = false; return 1; } return mouse(); }); put("bush.any.mv", () -> !inside && In.menu() ? (Object) 0 : null);
+        put("bush.any.ms", () -> { if (inside) return null; if (pm) { pm = false; return 1; } return mouse(); }); put("bush.any.mv", () -> { if (inside) return null; if (In.menu()) return 0; if (!Look.on) return null; dx = raw(true); return 0; }); put("bush.any.my", () -> { if (inside) return null; if (In.menu()) return 0; if (!Look.on) return null; Look.old(dx, raw(false)); return 0; });
     }
+    private int dx; private int raw(boolean x) { inside = true; try { return x ? Mouse.getDX() : Mouse.getDY(); } finally { inside = false; } }
     private Object keys() {
         inside = true; try { while (Keyboard.next()) { int k = Keyboard.getEventKey(), g = k > 0 && k < 256 ? G[k] : 0; boolean d = Keyboard.getEventKeyState(), menu = In.menu(); char c = Keyboard.getEventCharacter(); boolean pass = g > 0 ? In.key(g, k, !d ? 0 : Keyboard.isRepeatEvent() ? 2 : 1, mods()) : !menu; if (menu && In.menu() && d && c >= 32 && c != 127 && (mods() & 2) == 0) In.ch(c); if (pass) return 1; } } catch (Throwable t) { Bush.log("Klawiatura", t); } finally { inside = false; } return 0;
     }

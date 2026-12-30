@@ -1,3 +1,12 @@
+## 3.3.0
+- Bush Client main menu and loading screen on every game version, not only 1.21.4
+- Fixed: the main menu could disappear until the game was restarted
+- Freelook: hold Left Alt to look around your character
+- FPS Boost installs itself with every downloaded version, including graphics settings
+- FPS Boost mods update once a day when the game starts, with a backup made first
+- Minecraft up to 1.12.2 now also has coordinates, compass, zoom, Fullbright and toggle sprint
+- The main menu shows when a new Bush Client version is available
+
 ## 3.2.0
 - Bush Client in game is built into the launcher: nothing goes into the mods folder
 - After you close the window, the launcher keeps running in the background. The icon next to the clock opens it, starts the game and quits it

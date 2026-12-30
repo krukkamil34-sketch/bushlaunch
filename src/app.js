@@ -196,7 +196,7 @@ async function play(force, srv) {
   const p = prof();
   if (S.account.status === 'expired') { doLogin(() => play(force, srv)); return; }
   if (force !== true && p.loader !== 'vanilla') { const m = await B.content.list(p.id, 'mods'), bad = m.ok ? m.items.filter((i) => i.on && i.issues.some((x) => x.level === 'error')) : []; if (bad.length) { modal(`<h2>Mody mogą zatrzymać grę</h2><p>W profilu ${esc(p.name)} ${bad.length} ${pl(bad.length, 'mod ma problem', 'mody mają problem', 'modów ma problem')}:</p><div class="plan">${bad.slice(0, 5).map((i) => `<div><b>${esc(i.name)}</b><small>${esc(i.issues.find((x) => x.level === 'error').text)}</small></div>`).join('')}</div><div class="acts"><button class="btn primary" data-a="fix:mods|${p.id}">Zobacz mody</button><button class="btn" id="playF">Graj mimo to</button><button class="btn ghost" data-a="closeModal">Anuluj</button></div>`); $('#playF').onclick = () => { closeModal(); play(true, srv); }; return; } }
-  runJob(p.name, ['login', 'files', 'libs', 'assets', 'java', ...(p.loader === 'vanilla' ? [] : ['loader']), 'start'], async () => {
+  runJob(p.name, ['login', ...gameSteps(p), 'start'], async () => {
     if (p.skin && skinBy(p.skin) && !(await applySkin(skinBy(p.skin)))) toast('Nie udało się zmienić skina, gra uruchomi się z poprzednim.');
     return B.launch(p.id, srv);
   }, loadVers);
@@ -263,7 +263,7 @@ function navEditor() {
 function navNext(i, d) { if (!U.navGroup) return i + d; const g = groupOf(U.nav[i].id); for (let k = i + d; k >= 0 && k < U.nav.length; k += d) if (groupOf(U.nav[k].id) === g) return k; return -1; }
 function moveNav(a, b) { if (U.navGroup && U.nav[b] && groupOf(U.nav[a].id) !== groupOf(U.nav[b].id)) return; if (b < 0 || b >= U.nav.length) return; const [x] = U.nav.splice(a, 1); U.nav.splice(b, 0, x); saveU(); renderNav(); R.look(); }
 const C = { // przełączniki
-  anim: (v) => { U.anim = v; touch(); }, fx: (v, k) => { U.theme.fx[k] = v; touch(); }, closeOnLaunch: (v) => setS({ closeOnLaunch: v }), background: (v) => setS({ background: v }),
+  anim: (v) => { U.anim = v; touch(); }, fx: (v, k) => { U.theme.fx[k] = v; touch(); }, closeOnLaunch: (v) => setS({ closeOnLaunch: v }), autoBoost: (v) => setS({ autoBoost: v }), autoMods: (v) => setS({ autoMods: v }), background: (v) => setS({ background: v }),
   perf: (v) => { U.anim = !v; for (const k in FX) U.theme.fx[k] = !v; touch(); },
   navGroup(v) { U.navGroup = v; U.navOpen = U.navGroup && groupOf(tab)[3] ? groupOf(tab)[0] : ''; saveU(); renderNav(); R.look(); },
   ...ProfileUI.changes, ...AddonUI.changes, ...AccountUI.changes, ...ExtraUI.changes, ...FpsUI.changes

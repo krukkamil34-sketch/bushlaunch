@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bushclient",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "name": "Bush Client",
   "description": "Klient Bush Client działający wewnątrz Minecrafta: HUD, edytor, wygląd, kosmetyki, profile i narzędzia wydajności. Prawy Shift otwiera menu.",
   "authors": ["BUSHSTAR.PL"],

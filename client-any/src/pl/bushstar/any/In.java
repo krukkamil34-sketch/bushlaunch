@@ -19,6 +19,7 @@ public final class In {
     static boolean key(int k, int s, int a, int m) {
         if (DEBUG) Bush.info("klawisz " + k + " " + a + " mysz " + api.grabbed() + " menu " + menu());
         if (k < 0 || k >= down.length) return !menu(); down[k] = a != 0;
+        if (k >= 290 && k <= 314 && mc().currentScreen instanceof pl.bushstar.any.ui.BushTitle) return true; // F11 i zrzut ekranu działają też w menu głównym
         if (menu()) { if (a != 0) { if (k >= 1000) return false; mc().currentScreen.keyPressed(k, s, m); return false; } if (game[k]) { game[k] = false; return true; } return false; }
         boolean g = api.grabbed(); if (a == 1 && g && k == Config.menuKey) { Bush.open(); return false; }
         if (a != 2 && (g || a == 0)) Bush.key(k, a); if (menu()) return false; game[k] = a != 0; return true;
