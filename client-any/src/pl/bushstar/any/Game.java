@@ -32,7 +32,7 @@ public final class Game {
             }
         } synchronized (map) { map.putAll(all); }
     }
-    private static Class<?> load(String n) { try { return Class.forName(n, false, cl); } catch (Throwable t) { return null; } }
+    private static Class<?> load(String n) { try { return Class.forName(n, false, cl); } catch (Throwable t) { ClassLoader g = Boot.game; if (g != null && g != cl) try { return Class.forName(n, false, g); } catch (Throwable x) { /* nie ma jej */ } return null; } }
     private static Class<?> cls(String n) {
         C c = map.get(n); if (c == null) { c = new C(); c.obf = n; map.put(n, c); } if (c.tried) return c.k; c.tried = true;
         c.k = load(n); if (c.k == null && !c.obf.equals(n)) { c.k = load(c.obf); if (c.k == null) { Object f = resolver(); if (f != null) try { c.k = load((String) f.getClass().getMethod("mapClassName", String.class, String.class).invoke(f, "official", c.obf)); } catch (Throwable t) { try { c.k = load((String) iface(f).getMethod("mapClassName", String.class, String.class).invoke(f, "official", c.obf)); } catch (Throwable x) { Bush.log("Fabric", x); } } } } return c.k;
@@ -50,7 +50,7 @@ public final class Game {
         Class<?> k = cls(owner); if (k == null) return null; C c = map.get(owner); List<String[]> l = (field ? c.f : c.m).get(n); boolean direct = k.getName().equals(owner) && !owner.equals(c.obf) || c.obf.equals(owner); List<Member> all = new ArrayList<>();
         for (Class<?> q = k; q != null; q = q.getSuperclass()) { try { all.addAll(Arrays.asList(field ? q.getDeclaredFields() : (Member[]) q.getDeclaredMethods())); } catch (Throwable t) { /* część klas bywa niedostępna */ } if (field) break; } for (Class<?> q : k.getInterfaces()) if (!field) all.addAll(Arrays.asList(q.getMethods()));
         if (!direct && l != null) for (String[] e : l) { int ac = field ? 0 : e[2].isEmpty() ? 0 : e[2].split(",").length; if (!field && ac != count) continue; String rn = name(field, owner, e); for (Member m : all) if (m.getName().equals(rn) && (field ? ((Field) m).getType() == type(e[1]) || type(e[1]) == null : same((Method) m, e[2]))) return open(m); }
-        if (direct || l == null) for (Member m : all) if (m.getName().equals(n) && (field || ((Method) m).getParameterCount() == count)) return open(m); return null;
+        if (direct) for (Member m : all) if (m.getName().equals(n) && (field || ((Method) m).getParameterCount() == count)) return open(m); return null;
     }
     private static Class<?> type(String t) { switch (t) { case "int": return int.class; case "long": return long.class; case "float": return float.class; case "double": return double.class; case "boolean": return boolean.class; case "void": return void.class; default: if (t.endsWith("[]")) return null; return t.startsWith("java.") ? load(t) : cls(t); } }
     private static boolean same(Method m, String a) { String[] p = a.isEmpty() ? new String[0] : a.split(","); if (m.getParameterCount() != p.length) return false; for (int i = 0; i < p.length; i++) { Class<?> t = type(p[i]); if (t != null && t != m.getParameterTypes()[i]) return false; } return true; }
@@ -65,7 +65,10 @@ public final class Game {
 
     private static boolean done; private static Object mc, pl; static boolean known;
     /** Raz na klatkę. */
-    static void refresh() { if (mc == null && done) { Old.step(); if (Old.body) { known = true; pl = Old.player(); } } if (!ready) return; if (mc == null) { mc = val(null, MC, "getInstance"); known = mc != null && find(MC, "player", true, 0) != null; if (mc == null) { ready = false; done = true; Bush.info(cls(MC) == null ? "bez danych z gry" : "bez dostepu do gry"); return; } Bush.info("dane z gry dostepne"); } pl = val(mc, MC, "player"); }
+    private static int again; private static long next;
+    /** Forge i NeoForge pokazują okno, zanim wczytają grę, więc przez chwilę próbujemy ponownie. */
+    private static void retry() { long n = System.currentTimeMillis(); if (again > 90 || n < next || In.api instanceof In2) return; next = n + 1000; again++; cache.clear(); ms.clear(); for (C c : map.values()) { c.tried = false; c.k = null; } fabric = null; Object o = val(null, MC, "getInstance"); if (o == null) return; mc = o; known = find(MC, "player", true, 0) != null; ready = true; Bush.info("dane z gry dostepne"); }
+    static void refresh() { if (mc == null && done) retry(); if (mc == null && done) { Old.step(); if (Old.body) { known = true; pl = Old.player(); } } if (!ready) return; if (mc == null) { mc = val(null, MC, "getInstance"); known = mc != null && find(MC, "player", true, 0) != null; if (mc == null) { ready = false; done = true; Bush.info(cls(MC) == null ? "bez danych z gry" : "bez dostepu do gry"); return; } Bush.info("dane z gry dostepne"); } pl = val(mc, MC, "player"); }
     static Object player() { return pl; }
     static Object level() { return mc == null ? null : val(mc, MC, "level"); }
     /** null – nie wiadomo; inaczej: czy gra ma otwarte własne okno. */

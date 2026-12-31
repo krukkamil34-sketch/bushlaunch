@@ -15,6 +15,19 @@ public final class InGlfw implements In.Api {
         for (Method m : GLFW.class.getMethods()) if (m.getName().equals(set) && m.getParameterCount() == 2 && m.getParameterTypes()[1].isInterface()) return m.invoke(null, win, Bridge.make(InGlfw.class.getClassLoader(), m.getParameterTypes()[1], sig, 'V', "pl/bushstar/any/InGlfw", to));
         throw new NoSuchMethodException(set);
     }
+    private static boolean probe, hit; private static long last; private static int checks;
+    /** Czy to nasze wywołanie? Pytamy zdarzeniem dla nieistniejącego okna, które gra pomija. */
+    private static boolean ours(Object o, Object... v) { if (o == null) return false; hit = false; probe = true; try { pass(o, v); } catch (Throwable t) { /* cudze wywołanie */ } finally { probe = false; } return hit; }
+    /** Forge zakłada swoje wywołania już po nas. Wtedy wpinamy się ponownie, a jego dostają zdarzenia dalej. */
+    public void poll() {
+        long n = System.currentTimeMillis(); if (checks > 300 || n - last < 1000) return; last = n; checks++;
+        try { Method set = null; for (Method m : GLFW.class.getMethods()) if (m.getName().equals("glfwSetKeyCallback") && m.getParameterCount() == 2) set = m; Object p = set.invoke(null, win, null); if (ours(p, 0L, 0, 0, 0, 0)) { set.invoke(null, win, p); return; } install(p); Bush.info("klawiatura wpieta ponownie"); } catch (Throwable t) { checks = 1000; Bush.log("Klawiatura", t); }
+    }
+    private static void install(Object k) throws Exception {
+        Object o = hook("glfwSetKeyCallback", "JIIII", "key"); if (o == null) o = k; if (!ours(o, 0L, 0, 0, 0, 0)) key = o; o = hook("glfwSetMouseButtonCallback", "JIII", "button"); if (!ours(o, 0L, 0, 0, 0)) btn = o; o = hook("glfwSetCursorPosCallback", "JDD", "move"); if (!ours(o, 0L, 0.0, 0.0)) pos = o;
+        o = hook("glfwSetScrollCallback", "JDD", "wheel"); if (!ours(o, 0L, 0.0, 0.0)) whl = o; o = hook("glfwSetCharModsCallback", "JII", "chars"); if (!ours(o, 0L, 0, 0)) chm = o; o = hook("glfwSetCharCallback", "JI", "chr"); if (!ours(o, 0L, 0)) chr = o;
+    }
+    private static boolean asked() { if (probe) hit = true; return probe; }
     private static Method inv(Object o) { for (Class<?> c = o.getClass(); c != null; c = c.getSuperclass()) { for (Class<?> i : c.getInterfaces()) { Method m = find(i); if (m != null) return m; } } return find(o.getClass()); }
     private static Method find(Class<?> i) { for (Method m : i.getMethods()) if (m.getName().equals("invoke")) return m; return null; }
     private static final java.util.Map<Object, Method> M = new java.util.IdentityHashMap<>();
@@ -22,17 +35,16 @@ public final class InGlfw implements In.Api {
     private static boolean ask(java.util.function.BooleanSupplier s) { try { return s.getAsBoolean(); } catch (Throwable t) { Bush.log("Zdarzenie", t); return true; } }
 
     public void start() throws Exception {
-        win = GLFW.glfwGetCurrentContext(); key = hook("glfwSetKeyCallback", "JIIII", "key"); btn = hook("glfwSetMouseButtonCallback", "JIII", "button"); pos = hook("glfwSetCursorPosCallback", "JDD", "move"); whl = hook("glfwSetScrollCallback", "JDD", "wheel");
-        chm = hook("glfwSetCharModsCallback", "JII", "chars"); chr = hook("glfwSetCharCallback", "JI", "chr"); In.release = k -> { if (k >= 1000) pass(btn, win, k - 1000, 0, 0); else pass(key, win, k, 0, 0, 0); };
+        win = GLFW.glfwGetCurrentContext(); install(null); In.release = k -> { if (k >= 1000) pass(btn, win, k - 1000, 0, 0); else pass(key, win, k, 0, 0, 0); };
     }
-    public static void key(long w, int k, int s, int act, int m) { if (ask(() -> In.key(k, s, act, m))) pass(key, w, k, s, act, m); }
-    public static void chr(long w, int c) { if (ask(() -> In.ch(c))) pass(chr, w, c); }
-    public static void chars(long w, int c, int m) { if (!In.menu()) pass(chm, w, c, m); }
-    public static void button(long w, int b, int act, int m) { if (ask(() -> In.button(b, act))) pass(btn, w, b, act, m); }
-    public static void wheel(long w, double h, double v) { if (v == 0 ? !In.menu() : ask(() -> In.wheel(v))) pass(whl, w, h, v); }
+    public static void key(long w, int k, int s, int act, int m) { if (asked()) return; if (ask(() -> In.key(k, s, act, m))) pass(key, w, k, s, act, m); }
+    public static void chr(long w, int c) { if (asked()) return; if (ask(() -> In.ch(c))) pass(chr, w, c); }
+    public static void chars(long w, int c, int m) { if (asked()) return; if (!In.menu()) pass(chm, w, c, m); }
+    public static void button(long w, int b, int act, int m) { if (asked()) return; if (ask(() -> In.button(b, act))) pass(btn, w, b, act, m); }
+    public static void wheel(long w, double h, double v) { if (asked()) return; if (v == 0 ? !In.menu() : ask(() -> In.wheel(v))) pass(whl, w, h, v); }
     /** Po zamknięciu menu wyrównujemy położenie, żeby widok w grze nie przeskoczył. */
     public static void move(long w, double px, double py) {
-        if (!ask(() -> In.move(px * kx, py * ky))) return; boolean g = GLFW.glfwGetInputMode(w, 0x33001) == 0x34003;
+        if (asked()) return; if (!ask(() -> In.move(px * kx, py * ky))) return; boolean g = GLFW.glfwGetInputMode(w, 0x33001) == 0x34003;
         if (!g) { ox = oy = 0; fix = false; } else if (fix) { fix = false; if (seen) { ox = lx - px; oy = ly - py; } } lx = px + ox; ly = py + oy; seen = true; pass(pos, w, lx, ly);
     }
     public void size(int[] r) { GLFW.glfwGetFramebufferSize(win, a, b); r[0] = a.get(0); r[1] = b.get(0); GLFW.glfwGetWindowSize(win, a, b); kx = r[0] / (float) Math.max(1, a.get(0)); ky = r[1] / (float) Math.max(1, b.get(0)); }
@@ -41,5 +53,5 @@ public final class InGlfw implements In.Api {
     public boolean focused() { return GLFW.glfwGetWindowAttrib(win, 0x20001) != 0; }
     public String clip() { return GLFW.glfwGetClipboardString(win); } public void clip(String s) { GLFW.glfwSetClipboardString(win, s); }
     public void ints(int p, IntBuffer q) { GL11.glGetIntegerv(p, q); } public void bools(int p, ByteBuffer q) { GL11.glGetBooleanv(p, q); }
-    public void poll() {} public void opened() { GLFW.glfwGetCursorPos(win, x, y); In.mc().mouse.x = x.get(0) * kx; In.mc().mouse.y = y.get(0) * ky; }
+    public void opened() { GLFW.glfwGetCursorPos(win, x, y); In.mc().mouse.x = x.get(0) * kx; In.mc().mouse.y = y.get(0) * ky; }
 }
