@@ -15,6 +15,7 @@ press() { c=$(tap "$1"); echo "dotyk $1: $c"; [ -n "$c" ] && adb shell input tap
 log() { adb shell cat $L 2>/dev/null; }
 adb install -g -r "$1" | tail -1
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; adb shell settings put global window_animation_scale 0
+adb shell settings put secure immersive_mode_confirmations confirmed; [ "$V" = 1.8.9 ] || adb shell cmd locale set-app-locales $P --locales pl
 S="am start -W -n $P/net.kdt.pojavlaunch.TestStorageActivity"
 adb shell $S | tail -2; sleep 25; shot start
 press mcAccountSpinner; press account_spinner; sleep 4; shot konto; adb shell input keyevent 4; sleep 2
@@ -23,7 +24,7 @@ adb shell am force-stop $P
 echo '{"accessToken":"0","clientToken":"0","profileId":"00000000-0000-0000-0000-000000000000","username":"Demo.Test","selectedVersion":"1.7.10","isMicrosoft":false,"msaRefreshToken":"0","expiresAt":9999999999999}' > k.json; adb push -q k.json /data/local/tmp/k.json; adb shell chmod 644 /data/local/tmp/k.json
 adb shell "run-as $P sh -c 'mkdir -p accounts shared_prefs; cat /data/local/tmp/k.json > accounts/Demo.Test.json; echo \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\" ?><map><string name=\\\"file\\\">Demo.Test</string></map>\" > shared_prefs/pojav_profile.xml; ls -la accounts shared_prefs'"
 for f in $(adb shell "ls /sdcard/Android/data/$P/files/.minecraft/launcher_profiles.json /sdcard/Android/data/$P/files/*/launcher_profiles.json /data/data/$P/files/*/launcher_profiles.json 2>/dev/null"); do echo "profil $f"; adb shell "sed -i 's/\"lastVersionId\": *\"[^\"]*\"/\"lastVersionId\": \"$V\"/' $f"; done
-adb shell $S | tail -1; sleep 20; press setting_button; sleep 3; shot ustawienia; adb shell input keyevent 4; sleep 2; shot glowny
+adb shell settings put system user_rotation 1; sleep 2; adb shell $S | tail -1; sleep 20; press setting_button; sleep 3; shot ustawienia; adb shell input keyevent 4; sleep 2; shot glowny
 adb logcat -c; press play_button; sleep 30; shot pobieranie
 for i in $(seq 70); do log | grep -qE "Sound engine started|Java Exit code|Starting up SoundSystem|Created: .*gui.png-atlas|Failed to open OpenAL" && break; sleep 8; [ $((i % 15)) = 0 ] && shot czekam; done; sleep 45; shot menu
 W=$(identify -format %w $O/$n-menu.png); H=$(identify -format %h $O/$n-menu.png)

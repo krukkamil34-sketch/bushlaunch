@@ -17,7 +17,7 @@ public final class Boot implements Runnable, ClassFileTransformer {
     public static void ops(DoubleBinaryOperator c0, DoubleBinaryOperator c1, DoubleBinaryOperator t0, DoubleBinaryOperator t1) { Properties p = System.getProperties(); p.put(CAM + 0, c0); p.put(CAM + 1, c1); p.put(TURN + 0, t0); p.put(TURN + 1, t1); }
     private static void plain() { ops((a, b) -> a, (a, b) -> b, (a, b) -> a, (a, b) -> b); }
     private static void names(String own, Set<String> c, Set<String> m, String... d) { boolean k = true; for (String s : d) { if (s == null) { k = false; continue; } (k ? c : m).add(s); } int i = own.indexOf('#'); if (i > 0) { c.add(own.substring(0, i).replace('.', '/')); m.add(own.substring(i + 1)); } }
-    static File jar; static Properties conf = new Properties(); static volatile ClassLoader lib; static String kind = ""; static boolean dead; private Runnable main;
+    static File jar; static Properties conf = new Properties(); static volatile ClassLoader lib; static String kind = ""; static boolean dead; private static Boolean phone; private Runnable main;
 
     public static void premain(String a, Instrumentation in) {
         try {
@@ -66,7 +66,7 @@ public final class Boot implements Runnable, ClassFileTransformer {
     public byte[] transform(ClassLoader l, String c, Class<?> k, ProtectionDomain d, byte[] b) {
         if (c == null) return null; if (!c.startsWith("org/lwjgl/")) return k == null ? game(l, c, b) : null;
         try {
-            byte[] r = null;
+            byte[] r = null; if (c.startsWith("org/lwjgl/input/") || c.equals("org/lwjgl/opengl/Display")) { if (phone == null) phone = l != null && l.getResource("org/lwjgl/glfw/GLFW.class") != null; if (phone) return null; } // na telefonie stare wersje też rysują przez GLFW
             if (c.equals("org/lwjgl/glfw/GLFW")) { r = Patch.run(b, "glfwSwapBuffers", KEY); kind = "glfw"; }
             else if (c.equals("org/lwjgl/sdl/SDLVideo")) { r = Patch.run(b, "SDL_GL_SwapWindow", KEY); kind = "sdl"; }
             else if (c.equals("org/lwjgl/opengl/Display")) { r = Patch.run(b, "swapBuffers", KEY); kind = "lwjgl2"; }

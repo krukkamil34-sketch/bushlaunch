@@ -6,7 +6,8 @@
     android:background="@drawable/bush_back"
     android:baselineAligned="false"
     android:orientation="horizontal"
-    android:paddingHorizontal="@dimen/_16sdp">
+    android:paddingHorizontal="@dimen/_16sdp"
+    android:paddingTop="@dimen/_10sdp">
 
     <ScrollView
         android:layout_width="0dp"
@@ -105,43 +106,49 @@
                     android:id="@+id/bush_new_button"
                     style="@style/LauncherMenuButton.Universal"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_48sdp"
-                    android:drawableStart="@drawable/ic_add"
+                    android:layout_height="@dimen/_44sdp"
+                    android:textAllCaps="false"
+                    android:drawableStart="@drawable/bush_i_new"
                     android:text="@string/bush_new" />
                 <com.kdt.mcgui.LauncherMenuButton
                     android:id="@+id/custom_control_button"
                     style="@style/LauncherMenuButton.Universal"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_48sdp"
-                    android:drawableStart="@drawable/ic_menu_custom_controls"
+                    android:layout_height="@dimen/_44sdp"
+                    android:textAllCaps="false"
+                    android:drawableStart="@drawable/bush_i_pad"
                     android:text="@string/mcl_option_customcontrol" />
                 <com.kdt.mcgui.LauncherMenuButton
                     android:id="@+id/open_files_button"
                     style="@style/LauncherMenuButton.Universal"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_48sdp"
-                    android:drawableStart="@drawable/ic_folder"
+                    android:layout_height="@dimen/_44sdp"
+                    android:textAllCaps="false"
+                    android:drawableStart="@drawable/bush_i_folder"
                     android:text="@string/mcl_button_open_directory" />
                 <com.kdt.mcgui.LauncherMenuButton
                     android:id="@+id/install_jar_button"
                     style="@style/LauncherMenuButton.Universal"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_48sdp"
-                    android:drawableStart="@drawable/ic_menu_install_jar"
+                    android:layout_height="@dimen/_44sdp"
+                    android:textAllCaps="false"
+                    android:drawableStart="@drawable/bush_i_jar"
                     android:text="@string/main_install_jar_file" />
                 <com.kdt.mcgui.LauncherMenuButton
                     android:id="@+id/share_logs_button"
                     style="@style/LauncherMenuButton.Universal"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_48sdp"
-                    android:drawableStart="@android:drawable/ic_menu_share"
+                    android:layout_height="@dimen/_44sdp"
+                    android:textAllCaps="false"
+                    android:drawableStart="@drawable/bush_i_share"
                     android:text="@string/main_share_logs" />
                 <com.kdt.mcgui.LauncherMenuButton
                     android:id="@+id/news_button"
                     style="@style/LauncherMenuButton.Universal"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_48sdp"
-                    android:drawableStart="@drawable/ic_menu_news"
+                    android:layout_height="@dimen/_44sdp"
+                    android:textAllCaps="false"
+                    android:drawableStart="@drawable/bush_i_web"
                     android:text="@string/bush_project" />
             </LinearLayout>
         </FrameLayout>

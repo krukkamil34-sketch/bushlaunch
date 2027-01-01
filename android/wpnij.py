@@ -33,6 +33,7 @@ icon(320, 1).save(M + 'res/drawable/bush_logo.png'); icon(256, 1).save(M + 'res/
 for d, k in (('mdpi', 1), ('hdpi', 1.5), ('xhdpi', 2), ('xxhdpi', 3), ('xxxhdpi', 4)):
     p = M + f'res/mipmap-{d}/'; n = int(48 * k); a = int(108 * k); DARK = (23, 14, 40, 255)
     icon(n, .7, DARK).save(p + 'ic_launcher.webp', lossless=True); icon(n, .64, DARK, True).save(p + 'ic_launcher_round.webp', lossless=True); icon(a, .5).save(p + 'ic_launcher_foreground.webp', lossless=True); Image.new('RGBA', (a, a), DARK).save(p + 'ic_launcher_background.webp', lossless=True)
+sub(M + 'res/values/styles.xml', ('<item name="windowNoTitle">true</item>', '<item name="windowNoTitle">true</item>\n        <item name="colorAccent">#B98AFF</item>'))
 # tylko logowanie Microsoft
 os.remove(J + 'fragments/LocalLoginFragment.java')
 s = open(J + 'fragments/SelectAuthFragment.java').read(); s = re.sub(r'.*(mLocalButton|button_local|import static).*\n', '', s); open(J + 'fragments/SelectAuthFragment.java', 'w').write(s)
@@ -61,7 +62,9 @@ sub(J + 'NewJREUtil.java', ('''versionInfo.javaVersion.component.equalsIgnoreCas
 json.dump({'profiles': {'(Default)': {'name': 'Bush Client', 'lastVersionId': '1.21.4'}}, 'selectedProfile': '(Default)'}, open(M + 'assets/launcher_profiles.json', 'w'), indent=2)
 # przyciski dotykowe: menu klienta, zoom i Freelook
 d = json.load(open(M + 'assets/default.json')); base = next(b for b in d['mControlDataList'] if b['name'] == 'Pause')
-def button(name, key, n, menu, slide): return {**base, 'name': name, 'keycodes': [key, 0, 0, 0], 'width': 80, 'height': 39.2, 'displayInGame': True, 'displayInMenu': menu, 'passThruEnabled': slide, 'bgColor': 1288326400 if name == 'Bush' else base['bgColor'], 'dynamicX': '${margin} + %d * (${width} + ${margin})' % n, 'dynamicY': '(px(39.2) / 100.0 * ${preferred_scale}) + ${margin} * 2'}
-d['mControlDataList'] += [button('Bush', 344, 0, True, False), button('Zoom', 67, 1, False, True), button('Freelook', 342, 2, False, True)]
+def button(name, key, n, menu, slide): return {**base, 'name': name, 'keycodes': [key, 0, 0, 0], 'width': 80, 'height': 39.2, 'displayInGame': True, 'displayInMenu': menu, 'passThruEnabled': slide, 'bgColor': (0xB39B4DFF - (1 << 32)) if name == 'Bush' else base['bgColor'], 'dynamicX': '${margin} + %d * (${width} + ${margin})' % n, 'dynamicY': '(px(39.2) / 100.0 * ${preferred_scale}) + ${margin} * 2'}
+for b in d['mControlDataList']:
+    if b['keycodes'][0] in (-3, -5, 341): b['displayInMenu'] = False  # lewy i środkowy przycisk oraz Ctrl zasłaniałyby menu, a dotyk i tak klika
+d['mControlDataList'] += [button('Bush', 344, 0, False, False), button('Zoom', 67, 1, False, True), button('Freelook', 342, 2, False, True)]
 json.dump(d, open(M + 'assets/default.json', 'w'), indent=1)
 print('Bush Client wpięty w', SRC)
