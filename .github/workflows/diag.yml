@@ -1,0 +1,24 @@
+name: Diagnoza Javy
+on: { push: { branches: [bush-client-3.1.0], paths: [.github/workflows/diag.yml] } }
+jobs:
+  d:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: |
+          cat > d.js <<'X'
+          const I=require('./engine/install'),G=require('./engine/launch'),fs=require('fs'),path=require('path'),{spawnSync}=require('child_process'),{plain}=require('./engine/ascii');
+          (async()=>{ const ctx={signal:new AbortController().signal,at:()=>()=>{},report:()=>{}};
+          for(const d of ['zwykly','Zażółć gęślą jaźń']){ const R=path.resolve('t',d); fs.mkdirSync(R,{recursive:true}); const H=path.join(R,'mc'),id=(await I.getManifest(H)).latest.release,v=await I.vanilla(H,id,ctx),exe=(await I.java(path.join(R,'runtime'),25,ctx)).replace('javaw','java');
+          fs.copyFileSync('assets/bush-any.jar',path.join(R,'a.jar')); const jar=path.join(R,'a.jar');
+          const c=await G.command(H,id,{ramMin:512,ramMax:2048,jvm:'',args:'',width:0,height:0},{name:'a',uuid:'0',token:'0'},R); const i=c.args.indexOf(v.mainClass||'net.minecraft.client.main.Main'); const jvm=c.args.slice(0,i).filter(a=>1);
+          console.log('ARGS',d,JSON.stringify(jvm.map(a=>a.slice(0,160))));
+          const t=async(n,args)=>{ const r=await plain({exe,args,cwd:R}); const o=spawnSync(r.exe,r.args,{cwd:r.cwd,encoding:'utf8',timeout:60000}); console.log('TEST',d,'|',n,'| kod',o.status,'|',((o.stderr||'')+(o.stdout||'')).replace(/\s+/g,' ').slice(0,260)); };
+          const A='-javaagent:'+jar+'='+path.join(R,'x');
+          await t('sama java',['-version']); await t('agent',[A,'-version']); await t('agent bez CDS',['-Xshare:off',A,'-version']); await t('agent+gra',[A,...jvm,'-version']); await t('gra',[...jvm,'-version']);
+          for(const a of jvm) if(a!=='-cp'&&!a.includes(';')) await t('agent+'+a.slice(0,90),[A,a,'-version']);
+          } })().catch(e=>{console.error(e);process.exit(1)});
+          X
+          node d.js
+        shell: bash
