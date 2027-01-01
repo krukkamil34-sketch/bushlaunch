@@ -36,7 +36,7 @@ final class Old {
             for (int i = 2; i < l.size(); i++) { Class<?> x = l.get(i).getType(), y = l.get(i - 1).getType(), z = l.get(i - 2).getType(); if (third == null && x == int.class && y == boolean.class && z.isEnum()) { third = open(l.get(i)); hide = open(l.get(i - 1)); } if (i + 2 < l.size() && num(z) && num(y) && num(x) && l.get(i + 1).getType() == int.class && l.get(i + 2).getType() == int.class) { fov = open(l.get(i - 2)); gamma = open(l.get(i - 1)); } }
             Object o = get(fOpts, mc); for (Field f : l) { if (f.getType().isPrimitive() || f.getType().getName().startsWith("java.") || f.getType().isEnum() || f.getType().isArray()) continue; Object v = get(open(f), o); if (v == null) continue; boolean hit = false; Field b = null; int n = 0; for (Field q : own(v.getClass())) { if (q.getType() == String.class && "key.sprint".equals(get(open(q), v))) hit = true; if (q.getType() == boolean.class) { b = q; n++; } } if (hit && n == 1) { sprint = v; press = open(b); break; } }
         }
-        body = In.api instanceof In2 && pos[2] != null && pitch0 != null && third != null; Bush.info("budowa: postac " + (pos[2] != null) + ", widok " + (third != null) + ", fov " + (fov != null) + ", sprint " + (press != null));
+        body = In.old && pos[2] != null && pitch0 != null && third != null; Bush.info("budowa: postac " + (pos[2] != null) + ", widok " + (third != null) + ", fov " + (fov != null) + ", sprint " + (press != null));
     }
     private static boolean num(Class<?> c) { return c == float.class || c == double.class; }
     static Object screen() { return get(fScreen, mc); } static boolean seesScreen() { return fScreen != null; }

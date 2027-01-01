@@ -13,6 +13,7 @@ public final class In {
     public static Api api; private static final boolean[] down = new boolean[1100], game = new boolean[1100]; private static boolean was, lost, first = true; static double dx, dy, gx, gy;
     static MinecraftClient mc() { return MinecraftClient.getInstance(); }
     /** Gracz ukrył interfejs klawiszem F1 – dla wersji, w których gra nie zdradza tego w opcjach. */ static boolean noHud;
+    /** Minecraft do 1.12.2, także na telefonie, gdzie stare wersje rysują przez GLFW. */ static boolean old;
     public static boolean menu() { return mc().currentScreen != null; }
     public static boolean down(int k) { return k >= 0 && k < down.length && down[k]; }
 

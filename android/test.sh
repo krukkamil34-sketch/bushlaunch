@@ -1,6 +1,6 @@
 #!/bin/bash
 # Test w emulatorze Androida: bash android/test.sh <plik apk> <wersja gry>. Oficjalne demo Minecrafta, bez konta.
-P=pl.bushstar.bushclient.debug; V=${2:-1.21.4}; O=zrzuty; mkdir -p $O; L=/sdcard/Android/data/$P/files/latestlog.txt; n=0
+P=pl.bushstar.bushclient.debug; V=${2:-1.21.4}; T=$3; O=zrzuty; mkdir -p $O; L=/sdcard/Android/data/$P/files/latestlog.txt; n=0
 shot() { n=$((n+1)); adb exec-out screencap -p > $O/$n-$1.png; echo "zrzut $n-$1 $(identify -format '%wx%h' $O/$n-$1.png)"; }
 tap() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml u.xml >/dev/null 2>&1; python3 - "$1" <<'X'
 import re,sys
@@ -23,18 +23,19 @@ adb shell settings put system user_rotation 0; sleep 4; shot pionowo; adb shell 
 adb shell am force-stop $P
 echo '{"accessToken":"0","clientToken":"0","profileId":"00000000-0000-0000-0000-000000000000","username":"Demo.Test","selectedVersion":"1.7.10","isMicrosoft":false,"msaRefreshToken":"0","expiresAt":9999999999999}' > k.json; adb push -q k.json /data/local/tmp/k.json; adb shell chmod 644 /data/local/tmp/k.json
 adb shell "run-as $P sh -c 'mkdir -p accounts shared_prefs; cat /data/local/tmp/k.json > accounts/Demo.Test.json; echo \"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\" ?><map><string name=\\\"file\\\">Demo.Test</string></map>\" > shared_prefs/pojav_profile.xml; ls -la accounts shared_prefs'"
-for f in $(adb shell "ls /sdcard/Android/data/$P/files/.minecraft/launcher_profiles.json /sdcard/Android/data/$P/files/*/launcher_profiles.json /data/data/$P/files/*/launcher_profiles.json 2>/dev/null"); do echo "profil $f"; adb shell "sed -i 's/\"lastVersionId\": *\"[^\"]*\"/\"lastVersionId\": \"$V\"/' $f"; done
+X=; case "$T" in opengles*) X=", \\\"pojavRendererName\\\": \\\"$T\\\"";; bez) adb shell "run-as $P sh -c 'sed -i \"s#</map>#<boolean name=\\\"bush_client\\\" value=\\\"false\\\" /></map>#\" shared_prefs/${P}_preferences.xml; cat shared_prefs/${P}_preferences.xml'";; esac
+for f in $(adb shell "ls /sdcard/Android/data/$P/files/.minecraft/launcher_profiles.json /sdcard/Android/data/$P/files/*/launcher_profiles.json /data/data/$P/files/*/launcher_profiles.json 2>/dev/null"); do echo "profil $f"; adb shell "sed -i 's/\"lastVersionId\": *\"[^\"]*\"/\"lastVersionId\": \"$V\"$X/' $f"; done
 adb shell settings put system user_rotation 1; sleep 2; adb shell $S | tail -1; sleep 20; press setting_button; sleep 3; shot ustawienia; adb shell input keyevent 4; sleep 2; shot glowny
 adb logcat -c; press play_button; sleep 30; shot pobieranie
 for i in $(seq 70); do log | grep -qE "Sound engine started|Java Exit code|Starting up SoundSystem|Created: .*gui.png-atlas|Failed to open OpenAL" && break; sleep 8; [ $((i % 15)) = 0 ] && shot czekam; done; sleep 45; shot menu
 W=$(identify -format %w $O/$n-menu.png); H=$(identify -format %h $O/$n-menu.png)
 tp() { adb shell input tap $((W*$1/1000)) $((H*$2/1000)); }
 tp ${BX:-160} ${BY:-390}; sleep 15; shot klik
-for i in $(seq 25); do log | grep -q "logged in with entity id" && break; sleep 6; done; sleep 30; shot swiat
+for i in $(seq 25); do log | grep -q "logged in with entity id" && break; sleep 6; done; sleep 30; shot swiat; tp 600 745; sleep 3; tp 600 745; sleep 3
 tp ${MX:-50} ${MY:-130}; sleep 5; shot menu-klienta; tp ${MX:-50} ${MY:-130}; sleep 3
 adb shell input swipe $((W*${ZX:-130}/1000)) $((H*${MY:-130}/1000)) $((W*${ZX:-130}/1000)) $((H*${MY:-130}/1000)) 5000 & sleep 2; shot zoom; wait
 adb shell input swipe $((W*${FX:-210}/1000)) $((H*${MY:-130}/1000)) $((W*400/1000)) $((H*300/1000)) 6000 & sleep 4; shot freelook; wait; sleep 2; shot po
 echo "--- klient"; log | grep -a "BushClient" | grep -v klawisz | cut -c1-300 | head -40
 echo "--- dziennik"; log | tail -60 | cut -c1-300; echo "--- logcat"; adb logcat -d 2>/dev/null | grep -E "BushClient|FATAL|AndroidRuntime|DEBUG  *:" | cut -c1-260 | tail -40
-for f in $(ls $O/*.png | sort -V); do b=$(basename $f .png); convert $f -resize 900x900 -quality 60 x.jpg; echo "OBRAZ $V-$b $(base64 -w0 x.jpg)"; done
-log | grep -qa "BushClient\] .*modulow" && ! log | grep -qaE "BushClient\] (wylaczony|nie wystartowal|zatrzymany)" && K=TAK || K=NIE; log | grep -qa "logged in with entity id" && Z=TAK || Z=NIE; echo "WYNIK Android $V: klient $K, swiat $Z"; [ $K$Z = TAKTAK ]
+for f in $(ls $O/*.png | sort -V); do b=$(basename $f .png); convert $f -resize 900x900 -quality 60 x.jpg; echo "OBRAZ $V$T-$b $(base64 -w0 x.jpg)"; done
+log | grep -qa "BushClient\] .*modulow" && ! log | grep -qaE "BushClient\] (wylaczony|nie wystartowal|zatrzymany)" && K=TAK || K=NIE; log | grep -qa "logged in with entity id" && Z=TAK || Z=NIE; echo "WYNIK Android $V $T: klient $K, swiat $Z"; [ $K$Z = TAKTAK ]

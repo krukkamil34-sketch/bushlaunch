@@ -18,7 +18,7 @@ public final class Bush implements Runnable {
     public Bush(Properties p, String kind) throws Exception {
         MC = p.getProperty("version", "?"); dir = Paths.get(p.getProperty("dir", ".")); L.game = p.getProperty("lang", "pl"); USER = p.getProperty("user", ""); FACE = p.getProperty("face", ""); UPDATE = p.getProperty("update", "");
         In.api = kind.equals("lwjgl2") ? new In2() : kind.equals("sdl") ? (In.Api) Class.forName("pl.bushstar.any.InSdl").getConstructor().newInstance() : (In.Api) Class.forName("pl.bushstar.any.InGlfw").getConstructor().newInstance();
-        Look.init(); In.api.start(); Game.start(p.getProperty("mappings", "")); Mods.init(); Config.load(); ready = true; info(VERSION + " (" + kind + ") - modulow: " + Mods.ALL.size());
+        In.old = In.api instanceof In2 || MC.matches("1\\.(\\d|1[0-2])(\\..*)?"); Look.init(); In.api.start(); Game.start(p.getProperty("mappings", "")); Mods.init(); Config.load(); ready = true; info(VERSION + " (" + kind + ") - modulow: " + Mods.ALL.size());
         Runtime.getRuntime().addShutdownHook(new Thread(() -> { try { Config.save(); } catch (Throwable t) { /* zamykanie gry */ } }));
     }
     public static int fps() { return fps; }

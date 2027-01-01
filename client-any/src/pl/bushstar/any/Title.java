@@ -33,7 +33,7 @@ public final class Title {
             if (t == String.class) { Object v = Old.get(f, o); if (v != null && text == null) { text = (String) v; String k = byText(text); if (k != null) return k; } continue; }
             if (t.getName().startsWith("java.") || !Game.isText(t)) continue; Object v = Old.get(f, o); if (v == null) continue; String s = String.valueOf(v); int i = s.indexOf("key='"); if (i >= 0) { int e = s.indexOf('\'', i + 5); String k = byKey(s.substring(i + 5, e < 0 ? s.length() : e)); if (k != null) return k; }
         }
-        if (In.api instanceof In2 && text != null) { if (id == 11) return "single"; for (int i = 0; i < IDS.length; i++) if (IDS[i] == id) return KEYS[i][0]; } return null;
+        if (In.old && text != null) { if (id == 11) return "single"; for (int i = 0; i < IDS.length; i++) if (IDS[i] == id) return KEYS[i][0]; } return null;
     }
     private static String byKey(String k) { for (String[] r : KEYS) for (int i = 1; i < r.length; i++) if (r[i].equals(k)) return r[0]; return null; }
     private static String byText(String t) { for (String[] r : KEYS) for (int i = 1; i < r.length; i++) { String s = Game.lang(r[i]); if (s != null && s.equals(t)) return r[0]; } return null; }
