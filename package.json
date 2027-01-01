@@ -1,7 +1,7 @@
 {
   "name": "bushlauncher",
   "productName": "Bush Client",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "description": "Bush Client – launcher Minecraft Java Edition (wszystkie wersje)",
   "main": "boot.js",
   "author": "Bush Client Team",

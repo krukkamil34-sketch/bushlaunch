@@ -1,3 +1,8 @@
+## 3.3.1
+- Fixed: the game did not start when the Windows user name had letters the system could not pass to Java (such as ł, ą, ż)
+- The same affected installing Forge and NeoForge and checking a custom Java
+- Fixed: on the newest Minecraft versions F1 did not hide Bush Client elements
+
 ## 3.3.0
 - Bush Client main menu and loading screen on every game version, not only 1.21.4
 - Fixed: the main menu could disappear until the game was restarted

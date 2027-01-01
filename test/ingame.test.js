@@ -18,6 +18,7 @@ const T = fs.mkdtempSync(path.join(os.tmpdir(), 'bush-ig-')); let n = 0; const o
   { /* nazwa użytkownika ze znakami, których Java nie otworzy */
     const { plain, base } = require('../engine/ascii'); assert.equal(base('C:\\Users\\Łukasz Gęś\\AppData\\x', '\\'), 'C:\\Users\\Łukasz Gęś'); assert.equal(base('C:\\Users\\Jan\\x', '\\'), '');
     const u = path.join(T, 'Łukasz'), h = path.join(T, 'skroty'), g = path.join(u, 'gra'); fs.mkdirSync(g, { recursive: true }); fs.mkdirSync(h); fs.writeFileSync(path.join(g, 'a.jar'), 'x'); const ask = () => plain({ exe: path.join(u, 'java'), args: ['-cp', `${g}/a.jar`, '--name', 'Łukasz'], cwd: g }, { on: true, homes: ['', h] }), r = await ask(); assert(!/[^\x20-\x7e]/.test(r.exe + r.args[1] + r.cwd)); assert.equal(fs.readFileSync(r.args[1], 'utf8'), 'x'); assert.equal(r.args[3], 'Łukasz'); assert.deepEqual(await ask(), r);
+    fs.mkdirSync(path.join(u, 'jre/bin'), { recursive: true }); fs.writeFileSync(path.join(u, 'jre/bin/java'), 'j'); fs.writeFileSync(path.join(u, 'jre/release'), 'JAVA_VERSION="25.0.5"'); const j = await plain({ exe: path.join(u, 'jre/bin/java'), args: [] }, { on: true, homes: [h] }); assert(fs.realpathSync(j.exe).startsWith(fs.realpathSync(h)));
     const same = { exe: 'java', args: ['-x'], cwd: h }; assert.deepEqual(await plain(same, { on: true, homes: [h] }), same); ok('foldery z polskimi znakami: Java dostaje prostą ścieżkę, pliki zostają na miejscu');
   }
   fs.rmSync(T, { recursive: true, force: true }); console.log(`\n${n} testów Bush Client w grze OK`);

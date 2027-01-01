@@ -1,3 +1,8 @@
+## 3.3.1
+- Naprawione: gra nie startowała, gdy w nazwie użytkownika Windows były litery, których system nie potrafił przekazać Javie (np. ł, ą, ż)
+- To samo dotyczyło instalowania Forge i NeoForge oraz sprawdzania własnej Javy
+- Naprawione: w najnowszych wersjach Minecrafta klawisz F1 nie ukrywał elementów Bush Client
+
 ## 3.3.0
 - Menu główne i ekran ładowania Bush Client na każdej wersji gry, nie tylko na 1.21.4
 - Naprawione: menu główne potrafiło zniknąć aż do ponownego uruchomienia gry

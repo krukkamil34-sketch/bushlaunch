@@ -12,6 +12,7 @@ public final class In {
     private static final boolean DEBUG = Boolean.getBoolean("bush.debug");
     public static Api api; private static final boolean[] down = new boolean[1100], game = new boolean[1100]; private static boolean was, lost, first = true; static double dx, dy, gx, gy;
     static MinecraftClient mc() { return MinecraftClient.getInstance(); }
+    /** Gracz ukrył interfejs klawiszem F1 – dla wersji, w których gra nie zdradza tego w opcjach. */ static boolean noHud;
     public static boolean menu() { return mc().currentScreen != null; }
     public static boolean down(int k) { return k >= 0 && k < down.length && down[k]; }
 
@@ -22,6 +23,7 @@ public final class In {
         if (k >= 290 && k <= 314 && mc().currentScreen instanceof pl.bushstar.any.ui.BushTitle) return true; // F11 i zrzut ekranu działają też w menu głównym
         if (menu()) { if (a != 0) { if (k >= 1000) return false; mc().currentScreen.keyPressed(k, s, m); return false; } if (game[k]) { game[k] = false; return true; } return false; }
         boolean g = api.grabbed(); if (a == 1 && g && k == Config.menuKey) { Bush.open(); return false; }
+        if (a == 1 && g && k == 290 && !down[292]) noHud = !noHud;
         if (a != 2 && (g || a == 0)) Bush.key(k, a); if (menu()) return false; game[k] = a != 0; return true;
     }
     static boolean ch(int c) { if (!menu()) return true; if (c < 65536) mc().currentScreen.charTyped((char) c, 0); return false; }
