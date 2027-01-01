@@ -1,0 +1,41 @@
+name: Android
+on:
+  push: { branches: ['bush-client-*'], paths: ['android/**', 'assets/bush-any.jar', '.github/workflows/android.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  apk:
+    name: APK ${{ matrix.k }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { include: [ { k: test, t: Debug, abi: x86_64 }, { k: telefon, t: Release, abi: 'arm64-v8a,armeabi-v7a' } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git init -q podstawa; cd podstawa; git remote add origin https://github.com/AngelAuraMC/Amethyst-Android; git fetch -q --depth 1 origin $(cat ../android/PODSTAWA); git checkout -q FETCH_HEAD; git submodule update -q --init --recursive --depth 1
+          cd ..; pip install pillow; python3 android/wpnij.py podstawa
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 9.6.1, validate-wrappers: false }
+      - run: |
+          cd podstawa; ./scripts/languagelist_updater.sh; gradle --console=plain :app_pojavlauncher:assemble${{ matrix.t }} 2>&1 | tail -150; exit ${PIPESTATUS[0]}
+        env: { BUSH_ABI: '${{ matrix.abi }}' }
+      - run: mkdir out; cp podstawa/app_pojavlauncher/build/outputs/apk/*/*.apk out/bush-${{ matrix.k }}.apk; ls -la out; unzip -l out/*.apk | sort -k1 -n -r | head -25
+      - uses: actions/upload-artifact@v4
+        with: { name: 'apk-${{ matrix.k }}', path: out, compression-level: 0 }
+  emulator:
+    name: Emulator ${{ matrix.v }}
+    needs: apk
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { v: ['1.21.4', '1.8.9', '1.20.1'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk-test }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sudo apt-get update -q; sudo apt-get install -yq imagemagick
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 33, arch: x86_64, target: google_apis, profile: pixel_6, ram-size: 6144M, disk-size: 8G, cores: 4, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot', script: 'bash android/test.sh bush-test.apk ${{ matrix.v }}' }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bush_word" translatable="false">BUSH\nCLIENT</string>
+    <string name="bush_new">New game version</string>
+    <string name="bush_project">Project page</string>
+    <string name="bush_edit">Edit version</string>
+    <string name="bush_login_title">Sign in to Minecraft</string>
+    <string name="bush_login_text">The Microsoft sign-in page will open. Bush Client never sees your password. You need an account that owns Minecraft: Java Edition.</string>
+    <string name="bush_login_button">Sign in with Microsoft</string>
+    <string name="bush_pref">Bush Client in game</string>
+    <string name="bush_pref_text">Menu, modules, zoom and Freelook. Open it in game with the “Bush” button.</string>
+    <string name="bush_about">About</string>
+    <string name="bush_about_text">Bush Client 1.0.0 for Android. Built on the open-source Amethyst and PojavLauncher (LGPL 3.0). Not a Mojang or Microsoft product. Tap to see the source code it is based on.</string>
+</resources>
