@@ -21,10 +21,16 @@ async function java(exe, homes) {
   const home = path.dirname(path.dirname(exe)), rel = await fp.readFile(path.join(home, 'release'), 'utf8').catch(() => ''), v = (rel.match(/JAVA_VERSION="([^"]+)"/) || [])[1]; if (!v || parseInt(v, 10) < 22) return '';
   return each(homes, async (dir) => { const at = path.join(dir, `java-${parseInt(v, 10)}-${hash(home + rel)}`), out = path.join(at, 'bin', path.basename(exe)); if (fs.existsSync(out)) return out; const tmp = `${at}.${process.pid}.tmp`; try { await fp.cp(home, tmp, { recursive: true }); await fp.rename(tmp, at); } catch (e) { await fp.rm(tmp, { recursive: true, force: true }).catch(() => {}); if (!fs.existsSync(out)) throw e; } return out; });
 }
+/* Biblioteki gry dla nowej Javy też muszą leżeć w zwykłym folderze */
+const natives = (dir, homes) => each(homes, async (r) => { const at = path.join(r, `natives-${hash(dir)}`); await fp.mkdir(at, { recursive: true }); await fp.cp(dir, at, { recursive: true, force: true }).catch(() => {}); return at; });
+const temp = (homes) => each(homes, async (r) => { const at = path.join(r, 'tmp'); await fp.mkdir(at, { recursive: true }); return at; });
 /* Zwraca te same dane startowe ze ścieżkami, które Java na pewno przeczyta */
-async function plain({ exe, args, cwd, dirs = [] }, { on = process.platform === 'win32', homes = [process.env.ProgramData, process.env.PUBLIC] } = {}) {
+async function plain({ exe, args, cwd, dirs = [] }, { on = process.platform === 'win32', homes = [process.env.ProgramData, process.env.PUBLIC], tmp = require('os').tmpdir() } = {}) {
   if (!on) return { exe, args, cwd }; const found = args.flatMap((a) => a.match(/[A-Za-z]:[\\/][^;=|<>"]*/g) || []).map((s) => s.replace(/\//g, path.sep)); const from = [...new Set([exe, cwd, ...dirs, ...found].filter(Boolean).map((d) => base(d)).filter(Boolean))].sort((a, b) => b.length - a.length), map = [];
   for (const d of from) { if (!fs.existsSync(d)) continue; const to = await link(d, homes); if (to) map.push([d, to], ...(path.sep === '\\' ? [[d.replace(/\\/g, '/'), to.replace(/\\/g, '/')]] : [])); }
-  const fix = (s) => map.reduce((t, [a, b]) => t.split(a).join(b), s); return { exe: (odd(exe) && await java(exe, homes)) || fix(exe), args: args.map(fix), cwd: cwd && fix(cwd) };
+  const fix = (s) => map.reduce((t, [a, b]) => t.split(a).join(b), s), own = odd(exe) ? await java(exe, homes) : '', lib = (args.map((x) => x.match(/^-Djava\.library\.path=(.*?[\\/]natives)(?=[\\/]|$)/)).find(Boolean) || [])[1];
+  if (lib && odd(lib) && fs.existsSync(lib)) { const to = await natives(lib, homes); if (to) map.unshift([lib, to]); }
+  const out = args.map(fix); if (args.length && odd(tmp) && !args.some((x) => x.startsWith('-Djava.io.tmpdir='))) { const t = await temp(homes); if (t) out.unshift(`-Djava.io.tmpdir=${t}`); }
+  return { exe: own || fix(exe), args: out, cwd: cwd && fix(cwd) };
 }
 module.exports = { plain, base };

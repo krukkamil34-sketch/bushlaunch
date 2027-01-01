@@ -8,7 +8,7 @@ jobs:
     name: FPS Boost ${{ matrix.v }}
     runs-on: ubuntu-22.04
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { v: ['latest'] } }
+    strategy: { fail-fast: false, matrix: { v: ['1.21.4', 'latest'] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +24,7 @@ jobs:
     name: Windows ${{ matrix.v }} ${{ matrix.l }}
     runs-on: windows-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { include: [ { v: 1.21.4, l: fabric }, { v: latest, l: vanilla } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { v: 1.21.4, l: fabric }, { v: 1.21.4, l: vanilla }, { v: 1.8.9, l: vanilla }, { v: latest, l: vanilla }, { v: 1.21.1, l: neoforge } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
