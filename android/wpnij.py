@@ -64,7 +64,7 @@ json.dump({'profiles': {'(Default)': {'name': 'Bush Client', 'lastVersionId': '1
 d = json.load(open(M + 'assets/default.json')); base = next(b for b in d['mControlDataList'] if b['name'] == 'Pause')
 def button(name, key, n, menu, slide): return {**base, 'name': name, 'keycodes': [key, 0, 0, 0], 'width': 80, 'height': 39.2, 'displayInGame': True, 'displayInMenu': menu, 'passThruEnabled': slide, 'bgColor': (0xB39B4DFF - (1 << 32)) if name == 'Bush' else base['bgColor'], 'dynamicX': '${margin} + %d * (${width} + ${margin})' % n, 'dynamicY': '(px(39.2) / 100.0 * ${preferred_scale}) + ${margin} * 2'}
 for b in d['mControlDataList']:
-    if b['keycodes'][0] in (-3, -5, 341): b['displayInMenu'] = False  # lewy i środkowy przycisk oraz Ctrl zasłaniałyby menu, a dotyk i tak klika
+    if b['keycodes'][0] in (-3, -6, 341): b['displayInMenu'] = False  # lewy i środkowy przycisk oraz Ctrl zasłaniałyby menu, a dotyk i tak klika
 d['mControlDataList'] += [button('Bush', 344, 0, False, False), button('Zoom', 67, 1, False, True), button('Freelook', 342, 2, False, True)]
 json.dump(d, open(M + 'assets/default.json', 'w'), indent=1)
 print('Bush Client wpięty w', SRC)

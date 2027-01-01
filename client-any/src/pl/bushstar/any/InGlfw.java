@@ -47,11 +47,11 @@ public final class InGlfw implements In.Api {
         if (asked()) return; if (!ask(() -> In.move(px * kx, py * ky))) return; boolean g = GLFW.glfwGetInputMode(w, 0x33001) == 0x34003;
         if (!g) { ox = oy = 0; fix = false; } else if (fix) { fix = false; if (seen) { ox = lx - px; oy = ly - py; } } lx = px + ox; ly = py + oy; seen = true; pass(pos, w, lx, ly);
     }
-    public void size(int[] r) { a.clear(); b.clear(); GLFW.glfwGetFramebufferSize(win, a, b); r[0] = a.get(0); r[1] = b.get(0); a.clear(); b.clear(); GLFW.glfwGetWindowSize(win, a, b); kx = r[0] / (float) Math.max(1, a.get(0)); ky = r[1] / (float) Math.max(1, b.get(0)); }
+    public void size(int[] r) { ((Buffer) a).clear(); ((Buffer) b).clear(); GLFW.glfwGetFramebufferSize(win, a, b); r[0] = a.get(0); r[1] = b.get(0); ((Buffer) a).clear(); ((Buffer) b).clear(); GLFW.glfwGetWindowSize(win, a, b); kx = r[0] / (float) Math.max(1, a.get(0)); ky = r[1] / (float) Math.max(1, b.get(0)); }
     public boolean grabbed() { return GLFW.glfwGetInputMode(win, 0x33001) == 0x34003; }
     public void grab(boolean v) { GLFW.glfwSetInputMode(win, 0x33001, v ? 0x34003 : 0x34001); if (v) fix = true; }
     public boolean focused() { return GLFW.glfwGetWindowAttrib(win, 0x20001) != 0; }
     public String clip() { return GLFW.glfwGetClipboardString(win); } public void clip(String s) { GLFW.glfwSetClipboardString(win, s); }
     public void ints(int p, IntBuffer q) { GL11.glGetIntegerv(p, q); } public void bools(int p, ByteBuffer q) { GL11.glGetBooleanv(p, q); }
-    public void opened() { x.clear(); y.clear(); GLFW.glfwGetCursorPos(win, x, y); In.mc().mouse.x = x.get(0) * kx; In.mc().mouse.y = y.get(0) * ky; }
+    public void opened() { ((Buffer) x).clear(); ((Buffer) y).clear(); GLFW.glfwGetCursorPos(win, x, y); In.mc().mouse.x = x.get(0) * kx; In.mc().mouse.y = y.get(0) * ky; }
 }
