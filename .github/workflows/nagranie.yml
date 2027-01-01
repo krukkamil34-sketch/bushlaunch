@@ -1,0 +1,20 @@
+name: Nagranie gry
+on: { push: { branches: ['bush-client-3.1.0'], paths: ['nagranie/**', '.github/workflows/nagranie.yml'] } }
+permissions: { contents: read }
+jobs:
+  film:
+    name: ${{ matrix.s }} ${{ matrix.v }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { include: [ { v: 1.21.4, l: fabric, s: menu }, { v: 1.21.4, l: fabric, s: pion }, { v: 1.8.9, l: vanilla, s: pion }, { v: latest, l: vanilla, s: pion }, { v: 1.16.5, l: vanilla, s: pion } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "8\n17\n21\n25" }
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: sudo apt-get update && sudo apt-get install -y xvfb openbox xdotool x11-utils x11-xserver-utils ffmpeg libgl1-mesa-dri libopenal1
+      - run: |
+          Xvfb :9 -screen 0 1400x1060x24 +extension GLX +extension RANDR & export DISPLAY=:9 LIBGL_ALWAYS_SOFTWARE=1; sleep 2; openbox & sleep 1
+          node nagranie/nagraj.js ${{ matrix.v }} ${{ matrix.l }} ${{ matrix.s }}
