@@ -15,7 +15,7 @@ jobs:
           git init -q podstawa; cd podstawa; git remote add origin https://github.com/AngelAuraMC/Amethyst-Android; git fetch -q --depth 1 origin $(cat ../android/PODSTAWA); git checkout -q FETCH_HEAD; git submodule update -q --init --recursive --depth 1
           cd ..; pip install pillow; python3 android/wpnij.py podstawa
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
+        with: { distribution: temurin, java-version: "8\n17\n21" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 9.6.1, validate-wrappers: false }
       - run: |
