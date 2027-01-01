@@ -38,6 +38,6 @@ jobs:
         run: |
           gh release download -R pal1000/mesa-dist-win -p 'mesa3d-*-release-msvc.7z' -O mesa.7z
           7z x -y mesa.7z -omesa x64 > /dev/null
-          for j in "$JAVA_HOME_8_X64" "$JAVA_HOME_17_X64" "$JAVA_HOME_21_X64" "$JAVA_HOME_25_X64"; do cp mesa/x64/opengl32.dll mesa/x64/libgallium_wgl.dll "$(cygpath "$j")/bin/"; [ -d "$(cygpath "$j")/jre/bin" ] && cp mesa/x64/opengl32.dll mesa/x64/libgallium_wgl.dll "$(cygpath "$j")/jre/bin/" || true; done
+          ls mesa/x64
       - run: node test/win.js ${{ matrix.v }} ${{ matrix.l }}
         env: { GALLIUM_DRIVER: llvmpipe }

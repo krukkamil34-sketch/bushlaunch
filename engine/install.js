@@ -2,7 +2,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawn } = require('child_process');
+const { spawn } = require('child_process'), { plain } = require('./ascii');
 const { net, json, download, valid, check } = require('./net');
 const zip = require('./zip');
 
@@ -138,9 +138,9 @@ async function java(runtime, major, ctx) {
 }
 const consoleJava = (exe) => exe.replace(/javaw\.exe$/i, 'java.exe');
 /* Pyta wskazany plik o wersję. Zwraca { version, major } albo null */
-function inspectJava(exe) {
-  return new Promise((ok) => {
-    let out = '', p; try { p = spawn(consoleJava(exe), ['-version'], { windowsHide: true }); } catch { return ok(null); }
+async function inspectJava(file) {
+  const { exe } = await plain({ exe: consoleJava(file), args: [] }); return new Promise((ok) => {
+    let out = '', p; try { p = spawn(exe, ['-version'], { windowsHide: true }); } catch { return ok(null); }
     const t = setTimeout(() => p.kill(), 8000); p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d)); p.on('error', () => { clearTimeout(t); ok(null); });
     p.on('close', () => { clearTimeout(t); const m = out.match(/version "([^"]+)"/); if (!m) return ok(null); const n = m[1].split(/[._+-]/); ok({ version: m[1], major: +(n[0] === '1' ? n[1] : n[0]) }); });
   });

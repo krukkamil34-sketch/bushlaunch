@@ -2,7 +2,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawn } = require('child_process');
+const { spawn } = require('child_process'), { plain } = require('./ascii');
 const { json, download, hashFile, check, Cancelled } = require('./net');
 const zip = require('./zip');
 const I = require('./install');
@@ -101,8 +101,8 @@ async function forge(root, { loader, ver, mc, id }, exe, ctx, label) {
 }
 const { net, HttpError } = require('./net');
 async function text(url, signal) { const r = await fetch(net.rewrite(url), { signal, headers: { 'User-Agent': net.agent } }); if (!r.ok) throw new HttpError(r.status, url); return r.text(); }
-function run(exe, args, cwd, signal, label) {
-  return new Promise((ok, no) => {
+async function run(exe0, args0, cwd0, signal, label) {
+  const { exe, args, cwd } = await plain({ exe: exe0, args: args0, cwd: cwd0 }); return new Promise((ok, no) => {
     const p = spawn(exe, args, { cwd, windowsHide: true }); let log = ''; const add = (d) => { log = (log + d).slice(-3000); }; p.stdout.on('data', add); p.stderr.on('data', add);
     const stop = () => p.kill(); signal.addEventListener('abort', stop, { once: true });
     p.on('error', () => no(new Error('Nie udało się uruchomić Javy potrzebnej do instalacji loadera.')));

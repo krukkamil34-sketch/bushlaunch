@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
-const I = require('./install');
+const I = require('./install'), { plain } = require('./ascii');
 
 /* Dzieli tekst argumentów jak wiersz poleceń: spacje, a w cudzysłowie całość */
 const split = (s) => (String(s || '').match(/(?:[^\s"]+|"[^"]*")+/g) || []).map((x) => x.replace(/"/g, ''));
@@ -31,7 +31,8 @@ async function windowMode(gameDir, full) { const f = path.join(gameDir, 'options
 async function start(root, id, p, auth, gameDir, exe, on) {
   await fs.promises.mkdir(gameDir, { recursive: true }); await windowMode(gameDir, !!p.fullscreen);
   const { args } = await command(root, id, p, auth, gameDir);
-  const child = spawn(exe, args, { cwd: gameDir, windowsHide: false }); let log = [];
+  const run = await plain({ exe, args, cwd: gameDir });
+  const child = spawn(run.exe, run.args, { cwd: run.cwd, windowsHide: false }); let log = [];
   const add = (d) => { const s = String(d).split(auth.token).join('***'); if (!s.trim()) return; log.push(...s.split(/\r?\n/).filter(Boolean)); log = log.slice(-60); };
   child.stdout.setEncoding('utf8'); child.stdout.on('data', (d) => add(p.meter ? p.meter.feed(d) : d)); child.stderr.on('data', add);
   await new Promise((ok, no) => { child.once('spawn', ok); child.once('error', () => no(new Error('Nie udało się uruchomić Javy. Sprawdź plik Javy w ustawieniach profilu.'))); });
