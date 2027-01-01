@@ -6,7 +6,7 @@ jobs:
     name: ${{ matrix.s }} ${{ matrix.v }}
     runs-on: ubuntu-22.04
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { include: [ { v: 1.21.4, l: fabric, s: menu }, { v: 1.21.4, l: fabric, s: pion }, { v: 1.8.9, l: vanilla, s: pion }, { v: latest, l: vanilla, s: pion }, { v: 1.16.5, l: vanilla, s: pion } ] } }
+    strategy: { fail-fast: false, matrix: { include: [ { v: 1.8.9, l: vanilla, s: start }, { v: 1.12.2, l: vanilla, s: start }, { v: latest, l: vanilla, s: start }, { v: 1.21.4, l: fabric, s: start }, { v: 1.20.1, l: vanilla, s: start }, { v: 1.16.5, l: vanilla, s: start } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

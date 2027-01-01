@@ -16,7 +16,7 @@ const out = (t) => { let b = Buffer.from(t); while (b.length) try { b = b.subarr
 const send = () => { for (const [n, f] of films) { const o = f.replace('.mkv', '.mp4'); sh('ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p', o); if (!fs.existsSync(o)) { console.log('brak', n); continue; } const b = fs.readFileSync(o).toString('base64'); console.log('ROZMIAR', n, b.length); for (let i = 0, k = 0; i < b.length; i += 60000, k++) out(`FILM ${scene}-${ver}-${n} ${k} ${b.slice(i, i + 60000)}\n`); } };
 setTimeout(() => { console.log('PRZEKROCZONY CZAS\n' + log.split('\n').slice(-40).join('\n')); send(); process.exit(1); }, 14 * 60000).unref();
 (async () => {
-  fs.mkdirSync(DIR, { recursive: true }); const old = /^1\.(7|8|12)\./.test(ver); fs.writeFileSync(path.join(DIR, 'options.txt'), `pauseOnLostFocus:false\nonboardAccessibility:false\ntutorialStep:none\nguiScale:2\nrenderDistance:6\nsimulationDistance:5\nmaxFps:60\nautoJump:true\nlang:${old ? 'pl_PL' : 'pl_pl'}\nenableVsync:false\nfancyGraphics:false\ngraphicsMode:0\nmipmapLevels:0\nbobView:true\nfov:0.25\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n`);
+  fs.mkdirSync(DIR, { recursive: true }); const old = /^1\.(7|8|12)\./.test(ver); fs.writeFileSync(path.join(DIR, 'options.txt'), `pauseOnLostFocus:false\nonboardAccessibility:false\ntutorialStep:none\nguiScale:2\nrenderDistance:6\nsimulationDistance:5\nmaxFps:60\nautoJump:true\nlang:${old ? 'pl_PL' : 'pl_pl'}\nenableVsync:false\nfancyGraphics:true\ngraphicsMode:1\nmipmapLevels:0\nbobView:true\nfov:0.25\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\n`);
   const signal = new AbortController().signal, ctx = { signal, at: () => () => {}, report: () => {} }, id0 = ver === 'latest' ? (await I.getManifest(HOME)).latest.release : ver, v = await I.vanilla(HOME, id0, ctx), need = I.needJava(v), exe = path.join(process.env[`JAVA_HOME_${I.mapJava(need)}_X64`] || process.env.JAVA_HOME, 'bin', 'java');
   let id = id0; if (loader !== 'vanilla') id = await Loaders.install(HOME, { loader, version: id0, loaderVersion: await Loaders.pick(loader, id0, signal) }, exe, ctx);
   const p = { id: 'film', version: id0, ramMin: 1024, ramMax: 4096, width: 854, height: 480, jvm: '', args: '', extra: ['--demo'], jvmExtra: full ? await Ingame.full(ROOT, '') : [await Ingame.agent(ROOT, { id: 'film', version: id0 }, DIR, await I.readJson(I.paths(HOME, id0).json), path.join(HOME, 'map.txt'), 'pl', signal, { user: 'Gracz', face: '' })] };
@@ -32,6 +32,13 @@ setTimeout(() => { console.log('PRZEKROCZONY CZAS\n' + log.split('\n').slice(-40
     await rec('kosmetyki', async () => { await press(.09, .407, .6); await wait(1); await press(.617, .3, .7); await wait(.8); await press(.712, .3, .6); await wait(.8); await press(.807, .3, .5); await wait(1); });
     await rec('edytor', async () => { await press(.09, .321, .6); await wait(1.5); await press(.5, .5, .5); await wait(1.5); await key('Escape'); await wait(1); });
     await key('Escape'); await wait(1); await rec('hud', async () => { xd('keydown', 'w'); await look(500, 30, 2.5); await look(-300, -20, 2); xd('click', '--repeat', 6, '--delay', 130, 1); await look(-500, 0, 2.5); xd('keyup', 'w'); await key('s', .5); await key('a', .5); await wait(.5); });
+  } else if (scene === 'start') {
+    await size(540, 960); await wait(6); await off(); await key('F1'); await wait(1);
+    await rec('freelook', async () => { await wait(.7); xd('keydown', 'Alt_L'); await wait(.4); await look(2400, 110, 6.5); xd('keyup', 'Alt_L'); await wait(1); });
+    await rec('zoom', async () => { await wait(.8); xd('keydown', 'c'); await look(50, 0, 2); xd('keyup', 'c'); await wait(1); });
+    await rec('spacer', async () => { xd('keydown', 'w'); await look(300, 30, 2.5); await look(-500, 0, 3); xd('keyup', 'w'); });
+    await look(1200, 0, 1); await rec('freelook2', async () => { await wait(.5); xd('keydown', 'Alt_L'); await wait(.3); await look(-2400, 120, 6); xd('keyup', 'Alt_L'); await wait(.8); });
+    await rec('bieg', async () => { xd('keydown', 'Control_L'); xd('keydown', 'w'); for (const d of [200, -300, 250]) { await look(d, 0, 1.6); await key('space'); } xd('keyup', 'w'); xd('keyup', 'Control_L'); });
   } else {
     await size(540, 960); await wait(6); await off();
     await rec('hud', async () => { xd('keydown', 'w'); await look(260, 10, 2); await look(-420, 0, 3); await look(200, 10, 2); xd('keyup', 'w'); }); await key('F1'); await wait(1);
