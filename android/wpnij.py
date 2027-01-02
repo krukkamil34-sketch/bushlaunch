@@ -59,6 +59,8 @@ sub(J + 'NewJREUtil.java', ('''versionInfo.javaVersion.component.equalsIgnoreCas
             if (MultiRTUtils.getExactJreName(8) == null) tryDownloadRuntime(activity, 8);
             return MultiRTUtils.getExactJreName(8) != null;
         }'''))
+# Mojang dopisuje do numeru JNA „-mojang”, a wersja dla Androida ma zwykły numer
+sub(J + 'tasks/MinecraftDownloader.java', ('Tools.artifactToPath(dependentLibrary)) + ".aar";', 'Tools.artifactToPath(dependentLibrary)).replace("-mojang", "") + ".aar";'))
 json.dump({'profiles': {'(Default)': {'name': 'Bush Client', 'lastVersionId': '1.21.4'}}, 'selectedProfile': '(Default)'}, open(M + 'assets/launcher_profiles.json', 'w'), indent=2)
 # przyciski dotykowe: menu klienta, zoom i Freelook
 d = json.load(open(M + 'assets/default.json')); base = next(b for b in d['mControlDataList'] if b['name'] == 'Pause')

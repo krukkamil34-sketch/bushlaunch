@@ -33,9 +33,9 @@ W=$(identify -format %w $O/$n-menu.png); H=$(identify -format %h $O/$n-menu.png)
 tp() { adb shell input tap $((W*$1/1000)) $((H*$2/1000)); }
 tp ${BX:-160} ${BY:-390}; sleep 15; shot klik
 for i in $(seq 25); do log | grep -q "logged in with entity id" && break; sleep 6; done; sleep 30; shot swiat; tp 600 705; sleep 3; tp 600 705; sleep 3
-tp ${MX:-50} ${MY:-130}; sleep 5; shot menu-klienta; tp ${MX:-50} ${MY:-130}; sleep 3
-adb shell input swipe $((W*${ZX:-130}/1000)) $((H*${MY:-130}/1000)) $((W*${ZX:-130}/1000)) $((H*${MY:-130}/1000)) 5000 & sleep 2; shot zoom; wait
-adb shell input swipe $((W*${FX:-210}/1000)) $((H*${MY:-130}/1000)) $((W*400/1000)) $((H*300/1000)) 6000 & sleep 4; shot freelook; wait; sleep 2; shot po
+tp ${MX:-165} ${MY:-150}; sleep 5; shot menu-klienta; tp ${MX:-165} ${MY:-150}; sleep 3
+adb shell input swipe $((W*${ZX:-260}/1000)) $((H*${MY:-150}/1000)) $((W*${ZX:-260}/1000)) $((H*${MY:-150}/1000)) 5000 & sleep 2; shot zoom; wait
+adb shell input swipe $((W*${FX:-355}/1000)) $((H*${MY:-150}/1000)) $((W*520/1000)) $((H*260/1000)) 6000 & sleep 4; shot freelook; wait; sleep 2; shot po
 echo "--- klient"; log | grep -a "BushClient" | grep -v klawisz | cut -c1-300 | head -40
 log > pelny.txt; echo "--- bledy"; grep -aE "Exception|ERROR|Error|fatal signal|abort" pelny.txt | cut -c1-260 | tail -25; echo "--- dziennik"; log | tail -40 | cut -c1-300; echo "--- logcat"; adb logcat -d 2>/dev/null | grep -E "BushClient|FATAL|AndroidRuntime|DEBUG  *:" | cut -c1-260 | tail -40
 for f in $(ls $O/*.png | sort -V); do b=$(basename $f .png); convert $f -resize 900x900 -quality 60 x.jpg; echo "OBRAZ $V$T-$b $(base64 -w0 x.jpg)"; done
