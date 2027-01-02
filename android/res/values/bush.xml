@@ -8,7 +8,7 @@
     <string name="bush_login_text">The Microsoft sign-in page will open. Bush Client never sees your password. You need an account that owns Minecraft: Java Edition.</string>
     <string name="bush_login_button">Sign in with Microsoft</string>
     <string name="bush_pref">Bush Client in game</string>
-    <string name="bush_pref_text">Menu, modules, zoom and Freelook. Open it in game with the “Bush” button.</string>
+    <string name="bush_pref_text">Menu, modules, zoom and Freelook. Open it with the “Bush” button. Works from Minecraft 1.13.</string>
     <string name="bush_about">About</string>
     <string name="bush_about_text">Bush Client 1.0.0 for Android. Built on the open-source Amethyst and PojavLauncher (LGPL 3.0). Not a Mojang or Microsoft product. Tap to see the source code it is based on.</string>
 </resources>

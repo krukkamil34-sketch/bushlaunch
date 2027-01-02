@@ -35,6 +35,7 @@ public final class Bush {
                 v = new JSONObject(Tools.read(Tools.DIR_HOME_VERSION + "/" + base + "/" + base + ".json"));
                 String up = v.optString("inheritsFrom", ""); if (up.isEmpty() || up.equals(base)) break; base = up;
             }
+            if (base.matches("1\\.(\\d|1[0-2])(\\..*)?") || !base.matches("[12]\\d?\\..*")) return; // do 1.12.2 gra rysuje inaczej niż na komputerze
             Map<String, String> conf = new LinkedHashMap<>();
             conf.put("version", base); conf.put("dir", gameDir.getAbsolutePath());
             conf.put("lang", Locale.getDefault().getLanguage().equals("pl") ? "pl" : "en");
