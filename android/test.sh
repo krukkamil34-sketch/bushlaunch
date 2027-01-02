@@ -15,7 +15,7 @@ press() { c=$(tap "$1"); echo "dotyk $1: $c"; [ -n "$c" ] && adb shell input tap
 log() { adb shell cat $L 2>/dev/null; }
 adb install -g -r "$1" | tail -1
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; adb shell settings put global window_animation_scale 0
-adb shell settings put secure immersive_mode_confirmations confirmed; [ "$V" = 1.8.9 ] || adb shell cmd locale set-app-locales $P --locales pl
+adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed; [ "$V" = 1.8.9 ] || adb shell cmd locale set-app-locales $P --locales pl
 S="am start -W -n $P/net.kdt.pojavlaunch.TestStorageActivity"
 adb shell $S | tail -2; sleep 25; shot start
 press mcAccountSpinner; press account_spinner; sleep 4; shot konto; adb shell input keyevent 4; sleep 2

@@ -58,7 +58,7 @@ sub(J + 'NewJREUtil.java', ('''versionInfo.javaVersion.component.equalsIgnoreCas
             return true;''', '''versionInfo.javaVersion.component.equalsIgnoreCase("jre-legacy")) {
             if (MultiRTUtils.getExactJreName(8) == null) tryDownloadRuntime(activity, 8);
             return MultiRTUtils.getExactJreName(8) != null;
-        }'''))
+        }'''), ('                    tryDownloadRuntime(activity, gameRequiredVersion);', '                    tryDownloadRuntime(activity, gameRequiredVersion <= 8 ? 8 : gameRequiredVersion <= 17 ? 17 : gameRequiredVersion <= 21 ? 21 : Math.max(25, gameRequiredVersion));'))
 # Mojang dopisuje do numeru JNA „-mojang”, a wersja dla Androida ma zwykły numer
 sub(J + 'tasks/MinecraftDownloader.java', ('Tools.artifactToPath(dependentLibrary)) + ".aar";', 'Tools.artifactToPath(dependentLibrary)).replace("-mojang", "") + ".aar";'))
 json.dump({'profiles': {'(Default)': {'name': 'Bush Client', 'lastVersionId': '1.21.4'}}, 'selectedProfile': '(Default)'}, open(M + 'assets/launcher_profiles.json', 'w'), indent=2)
