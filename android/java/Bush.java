@@ -46,6 +46,7 @@ public final class Bush {
             File out = new File(dir, "klient.properties"); StringBuilder b = new StringBuilder();
             for (Map.Entry<String, String> e : conf.entrySet()) b.append(e.getKey()).append('=').append(e.getValue().replace("\\", "\\\\").replace('\n', ' ')).append('\n');
             Tools.write(out.getAbsolutePath(), b.toString());
+            if (net.kdt.pojavlaunch.BuildConfig.DEBUG) args.add("-Dbush.debug=true");
             args.add("-javaagent:" + jar.getAbsolutePath() + "=" + out.getAbsolutePath());
         } catch (Throwable t) { Log.e("BushClient", "Gra ruszy bez klienta", t); }
     }
