@@ -62,11 +62,17 @@ sub(J + 'NewJREUtil.java', ('''versionInfo.javaVersion.component.equalsIgnoreCas
 json.dump({'profiles': {'(Default)': {'name': 'Bush Client', 'lastVersionId': '1.21.4'}}, 'selectedProfile': '(Default)'}, open(M + 'assets/launcher_profiles.json', 'w'), indent=2)
 # przyciski dotykowe: menu klienta, zoom i Freelook
 d = json.load(open(M + 'assets/default.json')); base = next(b for b in d['mControlDataList'] if b['name'] == 'Pause')
-def button(name, key, n, menu, slide): return {**base, 'name': name, 'keycodes': [key, 0, 0, 0], 'width': 80, 'height': 39.2, 'displayInGame': True, 'displayInMenu': menu, 'passThruEnabled': slide, 'bgColor': (0xB39B4DFF - (1 << 32)) if name == 'Bush' else base['bgColor'], 'dynamicX': '${margin} + %d * (${width} + ${margin})' % n, 'dynamicY': '(px(39.2) / 100.0 * ${preferred_scale}) + ${margin} * 2'}
+def button(name, key, n, menu, slide): return {**base, 'name': name, 'keycodes': [key, 0, 0, 0], 'width': 80, 'height': 39.2, 'displayInGame': True, 'displayInMenu': menu, 'passThruEnabled': slide, 'bgColor': (0xB39B4DFF - (1 << 32)) if name == 'Bush' else base['bgColor'], 'dynamicX': '(px(104) / 100.0 * ${preferred_scale}) + %d * (${width} + ${margin})' % n, 'dynamicY': '(px(39.2) / 100.0 * ${preferred_scale}) + ${margin} * 2'}
 for b in d['mControlDataList']:
     if b['keycodes'][0] in (-3, -6, 341): b['displayInMenu'] = False  # lewy i środkowy przycisk oraz Ctrl zasłaniałyby menu, a dotyk i tak klika
 d['mControlDataList'] += [button('Bush', 344, 0, False, False), button('Zoom', 67, 1, False, True), button('Freelook', 342, 2, False, True)]
-PL = {'Jump': 'Skok', 'Off Hand': 'Druga\nręka', 'Crouch': 'Kucaj', 'Right Click': 'Prawy', 'Left Click': 'Lewy', 'Middle Click': 'Środkowy', 'Inv.': 'Ekw.', 'Sprint': 'Sprint', 'Hide GUI': 'Ukryj', 'Pause': 'Pauza', 'Inventory': 'Ekwipunek', 'Exit Menu': 'Zamknij', 'More': 'Więcej', 'Third Person': 'Widok', 'Debug Menu': 'F3', 'Offhand': 'Druga\nręka', 'Mouse Toggle': 'Mysz', 'Chat': 'Czat', 'Keyboard': 'Klawiatura', 'HUD Toggle': 'F1', 'Drop Item': 'Wyrzuć', 'Player List': 'Gracze'}
+PL = {'Jump': 'Skok', 'Off Hand': 'Druga\nręka', 'Crouch': 'Kucaj', 'Right Click': 'Prawy', 'Left Click': 'Lewy', 'Middle Click': 'Kółko', 'Inv.': 'Ekw.', 'Sprint': 'Sprint', 'Hide GUI': 'Ukryj', 'Pause': 'Pauza', 'Inventory': 'Ekwipunek', 'Exit Menu': 'Zamknij', 'More': 'Więcej', 'Third Person': 'Widok', 'Debug Menu': 'F3', 'Offhand': 'Druga\nręka', 'Mouse Toggle': 'Mysz', 'Chat': 'Czat', 'Keyboard': 'Klawiatura', 'HUD Toggle': 'F1', 'Drop Item': 'Wyrzuć', 'Player List': 'Gracze'}
 for b in d['mControlDataList'] + [x for w in d['mDrawerDataList'] for x in w['buttonProperties'] + [w['properties']]]: b['name'] = PL.get(b['name'].replace('\n', ' '), b['name'])
+# lewy górny róg zostaje na licznik FPS i współrzędne klienta, a przyciski w menu stoją przy samej krawędzi
+for w in d['mDrawerDataList']:
+    for b in [w['properties']] + w['buttonProperties']: b['dynamicX'] = b['dynamicX'] if 'px(96' in b['dynamicX'] else '(px(104) / 100.0 * ${preferred_scale})'
+for i, b in enumerate([b for b in d['mControlDataList'] if b['keycodes'][0] in (-4, 340) and b['displayInMenu']]):
+    if b['displayInGame']: b['displayInMenu'] = False; b = dict(b, displayInGame=False, displayInMenu=True); d['mControlDataList'].append(b)
+    b.update(width=70, height=44, dynamicX='${screen_width} - ${width}', dynamicY='${screen_height} - ${height} * %d' % (i * 1.5 + 1 if i == 0 else 3))
 json.dump(d, open(M + 'assets/default.json', 'w'), indent=1)
 print('Bush Client wpięty w', SRC)

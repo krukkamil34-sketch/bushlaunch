@@ -27,7 +27,8 @@ X=; case "$T" in opengles*) X=", \\\"pojavRendererName\\\": \\\"$T\\\"";; bez) a
 for f in $(adb shell "ls /sdcard/Android/data/$P/files/.minecraft/launcher_profiles.json /sdcard/Android/data/$P/files/*/launcher_profiles.json /data/data/$P/files/*/launcher_profiles.json 2>/dev/null"); do echo "profil $f"; adb shell "sed -i 's/\"lastVersionId\": *\"[^\"]*\"/\"lastVersionId\": \"$V\"$X/' $f"; done
 adb shell settings put system user_rotation 1; sleep 2; adb shell $S | tail -1; sleep 20; press setting_button; sleep 3; shot ustawienia; adb shell input keyevent 4; sleep 2; shot glowny
 adb logcat -c; press play_button; sleep 30; shot pobieranie
-for i in $(seq 70); do log | grep -qE "Sound engine started|Java Exit code|Starting up SoundSystem|Created: .*gui.png-atlas|Failed to open OpenAL" && break; sleep 8; [ $((i % 15)) = 0 ] && shot czekam; done; sleep 45; shot menu
+for i in $(seq 70); do adb shell dumpsys window | grep -q "mCurrentFocus.*ErrorDialog" && break; log | grep -qE "Sound engine started|Java Exit code|Starting up SoundSystem|Created: .*gui.png-atlas|Failed to open OpenAL" && break; sleep 8; [ $((i % 15)) = 0 ] && shot czekam; done; sleep 45; shot menu
+if ! log | grep -qa "BushClient"; then press "POKA"; sleep 3; shot blad; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; echo "--- blad launchera"; adb shell cat /sdcard/u.xml | grep -o 'text="[^"]*"' | cut -c1-1500 | head -20; adb logcat -d | grep -aE "System.err|Exception|Caused" | cut -c1-260 | tail -40; fi
 W=$(identify -format %w $O/$n-menu.png); H=$(identify -format %h $O/$n-menu.png)
 tp() { adb shell input tap $((W*$1/1000)) $((H*$2/1000)); }
 tp ${BX:-160} ${BY:-390}; sleep 15; shot klik
